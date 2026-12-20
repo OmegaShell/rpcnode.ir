@@ -1,0 +1,690 @@
+{
+  "description": "Frontend snapshots imported from the public OmegaShell repository and published server release directories. Original source commit IDs retained; import commits are newly created. Duplicate frontend trees share an import commit. Baseline is the deployed release. Backend, infrastructure configs, CNAME and workflows are excluded.",
+  "sources": [
+    {
+      "source": "github-omegashell",
+      "revision": "ec578415e21f9b6411dfd469781743d7f6977086",
+      "source_date": "2026-11-24T13:24:08+03:30",
+      "sha256_manifest": "8da98a7cc6c30ddb6576fb1c5f370c58f379902691d3cf857fcd0252fd0998b5",
+      "files": 1,
+      "import_commit": "75c23db7e981b82557dda2927163928a639ebf6f"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "75e88f05203ee1acd978d047a6de35be5a8c66db",
+      "source_date": "2026-11-24T13:24:23+03:30",
+      "sha256_manifest": "8da98a7cc6c30ddb6576fb1c5f370c58f379902691d3cf857fcd0252fd0998b5",
+      "files": 1,
+      "import_commit": "75c23db7e981b82557dda2927163928a639ebf6f",
+      "duplicate": true
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "293b9b1dcc18414ae3e45de03ba825823fe0a349",
+      "source_date": "2026-11-24T13:24:25+03:30",
+      "sha256_manifest": "8da98a7cc6c30ddb6576fb1c5f370c58f379902691d3cf857fcd0252fd0998b5",
+      "files": 1,
+      "import_commit": "75c23db7e981b82557dda2927163928a639ebf6f",
+      "duplicate": true
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "570be99a8f06cd1e606a0afe9853ed27a5316ca3",
+      "source_date": "2026-11-24T13:46:26+03:30",
+      "sha256_manifest": "4eae0f335baf83dd7d1a40b8a9726113e1e7ca6641a4d8fc788246b2af9f739d",
+      "files": 1,
+      "import_commit": "31d09f04ed3669ba563d039123eae869aa6cc8d5"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "d73c63689e1439b801722c18c34af321b4aa9fb9",
+      "source_date": "2026-11-24T13:52:36+03:30",
+      "sha256_manifest": "7b489498f66f516f2a7225bb37f54dccb98d98f279fc10d285bdea3e839ac74e",
+      "files": 2,
+      "import_commit": "673c24526655560261d0388204603682cbe06ee4"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "e89549d33112aa796304265c572f498200bc6bb1",
+      "source_date": "2026-11-24T13:52:44+03:30",
+      "sha256_manifest": "20b135c6d020c1ae3b6628f47e043465f71ee071ae862f059d34ebd20a487c9b",
+      "files": 2,
+      "import_commit": "7397c1574415b5537d4e8f45f37e6bb6b80031a5"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "6dac90b26722f0bbd8f1e23f5f0c699aee7d61fe",
+      "source_date": "2026-11-24T14:00:27+03:30",
+      "sha256_manifest": "d0538e717367fe57c81c54c329954cd610a8f197dfc48adb973152eaa4a92dd6",
+      "files": 2,
+      "import_commit": "085ce626389605c436962045470d03f6d0493589"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "9b3112d5dc251d75e9d78ea41c270edf7c2ef9be",
+      "source_date": "2026-11-24T14:05:52+03:30",
+      "sha256_manifest": "3b9bdd85525ad095c939e7e59fb3a2b40a55367b80f7c63c773cb41769bffc50",
+      "files": 3,
+      "import_commit": "41beb9e342b263e4b73211fd8ed7f53421dd081d"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "5720a9d9a3bad94ca2bf3d65eb4891c37743a70f",
+      "source_date": "2026-11-24T14:06:01+03:30",
+      "sha256_manifest": "d577290be38f1e662063f6d33883ff7b699f35a0cfb851b3411e9e187e6c7ec6",
+      "files": 4,
+      "import_commit": "e5e6dd7a1e0e6f4249c434cb30158d421b42029c"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "2d395af4086442566c26d5b1672db0d36e757cd6",
+      "source_date": "2026-11-24T14:06:15+03:30",
+      "sha256_manifest": "c4b4ac893d0222ed65cb697969329935f81b7341b261a39aa7e6467187610196",
+      "files": 5,
+      "import_commit": "6d37e066fb492830d06185152a973d3154d4929f"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "d8ae906ee80c51f3263f3ce78e276512e0780f95",
+      "source_date": "2026-11-24T14:06:21+03:30",
+      "sha256_manifest": "50c3946ca4fb48485496a2d886840f2dc3ee61c6ce129aba9a8bce9bd2df882e",
+      "files": 6,
+      "import_commit": "04973d9a7ffd16b1ffb43a60064b8bc7b6802968"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "4e3cddb3ce7fb75d76df671247e9da2eb73251a1",
+      "source_date": "2026-11-24T14:06:28+03:30",
+      "sha256_manifest": "bb5110ec131754aae3c567f4dd294ec8461e16a230ff1cd4cbd6160663be2d0b",
+      "files": 7,
+      "import_commit": "bb1605ccf6fa5a1116d0956694c96be945428b10"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "f903983308c2cd1e74618c2e8ee7a3a96c61ab0a",
+      "source_date": "2026-11-24T14:06:35+03:30",
+      "sha256_manifest": "1dd5fb1b8d3ac4633d8a5a6ff5d0e915e765de6d672bd6cf70bef83f77e95702",
+      "files": 7,
+      "import_commit": "3c3674207b61eeb009e9ffebc6615b8d2613c44a"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "6d31058b23d44e2df2fc186bd66fe2aed06790af",
+      "source_date": "2026-11-24T14:15:36+03:30",
+      "sha256_manifest": "1dd5fb1b8d3ac4633d8a5a6ff5d0e915e765de6d672bd6cf70bef83f77e95702",
+      "files": 7,
+      "import_commit": "3c3674207b61eeb009e9ffebc6615b8d2613c44a",
+      "duplicate": true
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "f5e507665013876bc043c84c19135721a04fdb63",
+      "source_date": "2026-11-24T10:46:17Z",
+      "sha256_manifest": "2b5cb14ebf8a278c9124d9d0b52b9c732fabc867f305b78f3c72586d89416277",
+      "files": 10,
+      "import_commit": "81416db68bf36d55c68fc582265f56b8094a258c"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "32d6e601dc599039b7e456bf25a766798e7021d2",
+      "source_date": "2026-11-24T14:18:45+03:30",
+      "sha256_manifest": "f878c18549e2bad702622e787a7b88296459a3ca3fb8a3202e7004072acc51dc",
+      "files": 10,
+      "import_commit": "10e004405807ee7b360b04ebd1509441bf922042"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "944fc9d30ade60628095b9c79d1e6482b1c814cf",
+      "source_date": "2026-11-24T14:39:04+03:30",
+      "sha256_manifest": "bb2579bd7afd82877c50ed1ddace90301c6ece1752ff32fd46f64200a331f3ba",
+      "files": 10,
+      "import_commit": "b489cedcf8af33c9eeb3d02df2862b1430d6d31f"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "ebe2920bccfc90b9c6f06871b60413da50c903fb",
+      "source_date": "2026-11-24T14:50:59+03:30",
+      "sha256_manifest": "1f122c544e51e1ee537704625e0f52c8408b635af995d6f7576408b9d7e4e329",
+      "files": 11,
+      "import_commit": "20be2327c6ee4eb5f65c48bab04ec8f42b267ec0"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "243cb72ebcde85b05ac2be07622bcce36f073065",
+      "source_date": "2026-11-24T14:52:12+03:30",
+      "sha256_manifest": "b0b12f7944ad0c68ff2440e36e92eae9523def5198bb226f66920a26233629d9",
+      "files": 11,
+      "import_commit": "5124e428e9c59c96989a1f781aad753f395df46e"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "0768beb936cf07973d8e9e1e87ede58d598dec4b",
+      "source_date": "2026-11-24T14:52:41+03:30",
+      "sha256_manifest": "5af4843e689da5fac66458a41572c2c954250b40af2073a533f62f126b918bf9",
+      "files": 11,
+      "import_commit": "3182b8b6b8912a8d2b09c736ae295f674f52c43d"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "f6d22d0bb64271e3a2953284c719c1955cca0b2e",
+      "source_date": "2026-11-30T15:08:42+03:30",
+      "sha256_manifest": "07c26667162223b6027e8cc2f97340816385ad624cdaad0a7d1c7f94514c3e08",
+      "files": 11,
+      "import_commit": "c0a4c00052f014be3280d2de6076667e2c3e5c76"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "d01c3bbdeea2fbf9e07f0ec2b6946321a3583d3d",
+      "source_date": "2026-11-30T16:00:34+03:30",
+      "sha256_manifest": "39e1af6bec846004adcc94fc91d6dee399661c879143adbb2c0adf904d00a6f6",
+      "files": 13,
+      "import_commit": "cf6138049de2b326c27473f41f40430dbdbb8fd8"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "79aceb6c5384a03bf816815829ce3bb0cfa137b4",
+      "source_date": "2026-11-30T17:51:25+03:30",
+      "sha256_manifest": "a9a534c371861a51c86da4bb18c1da661a5b3a8bbdccdafeb21b95bbe010fb62",
+      "files": 13,
+      "import_commit": "f56a7b79db22970784b6cb2bf8eef28fc6125d74"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "b573f56bf229b6d997cb8b528f3ca64608470bb8",
+      "source_date": "2026-12-02T13:25:07+03:30",
+      "sha256_manifest": "f1c0f712a0f6c4741cf51bd666adde4ea4aee32a09c32a674e227514d657c496",
+      "files": 13,
+      "import_commit": "d2b29484a45c2d742404a5cb112e8775d5560c81"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "f023fefd8109b8937089b62a0067c9bd51929b8b",
+      "source_date": "2026-12-02T14:10:23+03:30",
+      "sha256_manifest": "880c5b80872fc0f4bb3843e1bcd353cd22e04e9ce5c9a6df22bf9a981361b7a9",
+      "files": 20,
+      "import_commit": "f36bddebc1797a35b3ed88a05479c0b1ebe3e697"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "0af328b9f0fc5cdb8e2c615cce4fd7719ee1ade7",
+      "source_date": "2026-12-03T00:29:27+03:30",
+      "sha256_manifest": "880c5b80872fc0f4bb3843e1bcd353cd22e04e9ce5c9a6df22bf9a981361b7a9",
+      "files": 20,
+      "import_commit": "f36bddebc1797a35b3ed88a05479c0b1ebe3e697",
+      "duplicate": true
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "56a03a6399071bb2e6c690d6fb1dd85d6afb6a52",
+      "source_date": "2026-12-03T00:53:43+03:30",
+      "sha256_manifest": "382dd9394cdfc007a9420e19663d4b5c0742b5ca88daa7dbcc9e5051341f2c58",
+      "files": 21,
+      "import_commit": "eb62fbe6981ec69e9af3543ba109bc5d7f8145f6"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "eaeda8bd4a872cc08b7bccf4c2ee5e4cf4752459",
+      "source_date": "2026-12-03T16:15:28+03:30",
+      "sha256_manifest": "e57a16c252bcae4f8a6ba8ed9969abfc062f25f7a1934886058ce30026aadef7",
+      "files": 21,
+      "import_commit": "d35fcf4b5998bf27db225ea650b22c7ed697f5bd"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "70df58912601c8a8cf5e45e3cd09cd0749e2f97b",
+      "source_date": "2026-12-03T16:25:31+03:30",
+      "sha256_manifest": "f0d213e968350328d18e0a37664938a514f8073612b72b63d54a6452a435157c",
+      "files": 21,
+      "import_commit": "b9e294db6007f3fb9c98344d98c3805b230c8de0"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "8db6c684eab30f3229843c11c7eaf8067b794fc5",
+      "source_date": "2026-12-03T16:25:34+03:30",
+      "sha256_manifest": "611335e21e446f12f7fe01100d7aee187d45e369c0475d98d05287a8fb23c4dd",
+      "files": 21,
+      "import_commit": "d2331d5639359322dceb21602138091f0fd9b024"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "8de73d0a767da8b347cf14e0a7ad0e97e0dffece",
+      "source_date": "2026-12-03T16:25:36+03:30",
+      "sha256_manifest": "572089b013f8efe0cda1c9856d8b70a1796d2f3d4dc447b5f72b2c528b533447",
+      "files": 21,
+      "import_commit": "69e1260e92197d5dd56bca6937928815737cce6d"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "5cb66b98e8ff069d31e8e2c98602be6f775f0483",
+      "source_date": "2026-12-03T16:25:38+03:30",
+      "sha256_manifest": "554ff96f97c12065abdb0d9b4d0ae02cd0d9417006b84c1ea92bc04961e97b4a",
+      "files": 21,
+      "import_commit": "b9c4fe553224a1dc84a3617e5cccc044f4737b92"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "0c0490d645b666d33a699560d4adcede8ad5af77",
+      "source_date": "2026-12-03T16:25:41+03:30",
+      "sha256_manifest": "025af061bc5b57968d69e702848d101dc9ff875ae67f984fe72598f8d0df148b",
+      "files": 21,
+      "import_commit": "4b0d980e2b75bc287ec18cb2aa2a854690eaf604"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "a1ae0d541e14e95edb6b45201daf0664bfcf6304",
+      "source_date": "2026-12-03T16:25:43+03:30",
+      "sha256_manifest": "c477cfd5169e979b3fca14dde06ab031cbed33adbaf40489fd84c22b0d7cbb1c",
+      "files": 21,
+      "import_commit": "a70913b105b4fbba3e2f4d5aa0afbf6cd4607a70"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "4cf7d80571781a7cf5bd11bb571b0278bbbf2a91",
+      "source_date": "2026-12-06T12:40:15+03:30",
+      "sha256_manifest": "541d2d260e3632dc7fd4d80c37ac9e8b2704e3e67af9decc8ac2b2107859c3bd",
+      "files": 21,
+      "import_commit": "736365ddfb7760331667ba6d068ece9f7454e02c"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "a652145d659e931ea6e7cd4a97f1782902a18d55",
+      "source_date": "2026-12-09T11:32:17+03:30",
+      "sha256_manifest": "08d40e6d98a155da9a5e17bedc8f3394bd95b36f79d6c78b59b5d419e682864d",
+      "files": 41,
+      "import_commit": "db7fffea452fad2d3cf0af12b36e22e913a880ab"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "3dbc1a2ba2d998df59dac9820687db8375f55e30",
+      "source_date": "2026-12-09T11:42:22+03:30",
+      "sha256_manifest": "ac0b8803e1834fed5cb1a25b93948d6c660cf4831ada4d3208b494b166a7a8ef",
+      "files": 41,
+      "import_commit": "4eb63e0e60b6dbba0e8d763f9f6e549cb20d6878"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "964ee59208226abf35038caadfc6c9138b818a78",
+      "source_date": "2026-12-09T13:49:13+03:30",
+      "sha256_manifest": "20c572db20d33977f7bfb7aaa04a23cb57c6e6dbb3192878b00225ad385e07da",
+      "files": 43,
+      "import_commit": "de6e2eae06a662c11c1f8ce8a2241e78597a0623"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "8c8da5c9b48135953a69090e25b32d92b0b59a26",
+      "source_date": "2026-12-09T14:01:21+03:30",
+      "sha256_manifest": "52308cc366fd059197954454446bfa0175f49e4445f56851f2677d6c7ff2d885",
+      "files": 43,
+      "import_commit": "815dfade2f51503b2a4d7874631d3b64999548dd"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "5e4199af43e6b80a5326fa6d7ca98c0662263163",
+      "source_date": "2026-12-09T14:17:51+03:30",
+      "sha256_manifest": "9b50420a4fa88226cff4fadb063ae10bbfac377db285c8c4843272bffd0fa312",
+      "files": 43,
+      "import_commit": "905d2b98cb92fef58891fb649434fb3c5bcb0bd5"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "b8c0f3f5a7400929d29922a58a88877a3cbe5f12",
+      "source_date": "2026-12-09T14:26:32+03:30",
+      "sha256_manifest": "9d7974b2bee76752a7f79200eb6e39b7760c631460f08e62f9b79cb23d071307",
+      "files": 43,
+      "import_commit": "3e03223dedf3feab83d0493cb089077771b68cc4"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "6646bbab361be0ff0c06a1ed1fd56c95d2d9f12c",
+      "source_date": "2026-12-09T14:30:27+03:30",
+      "sha256_manifest": "a2bee4374654c07f2fcf4fe15683d229336c66c2a16123a5841c46ac0571bd8f",
+      "files": 48,
+      "import_commit": "3c0fef6176cd7550fc5b9082a63de91c217bc0b5"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "96bc6cb03c5f310a60fd18ae8a157aab070e59ce",
+      "source_date": "2026-12-09T14:41:59+03:30",
+      "sha256_manifest": "2a762dbd9cf19be8acabbcc2951311ea97065fab4248afba6b59ce7f7c3c0eca",
+      "files": 48,
+      "import_commit": "e8ccd6343ca9494f47dc061bdd19aabe5d229d28"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "53a440ebecec67c8103c48bbe463771e8bb44781",
+      "source_date": "2026-12-09T14:42:24+03:30",
+      "sha256_manifest": "a6718713a1086cfa9a2edd689c14109e5f58338b1095eea03dc2f1b1297b8222",
+      "files": 48,
+      "import_commit": "031c66511ce90889b9fc821fffa9ba10ea64cce6"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "fc1bcccc2e6849aaa116d5166cc6803ea41bd088",
+      "source_date": "2026-12-09T14:45:13+03:30",
+      "sha256_manifest": "a64aa9b1155c579c90107737cd68d059fdbae4962fbd19325cc13871dfd301ea",
+      "files": 48,
+      "import_commit": "606c850b5cd49fea6f80be805274328a4b7e6ff7"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "4c4146bd1034bf81117bb3015f1e0a5c6dac92a8",
+      "source_date": "2026-12-09T14:53:01+03:30",
+      "sha256_manifest": "e4bcfeee56fc7fa4a4465aa93f9c41231d1f7ca535362fec829456c65aa0f228",
+      "files": 48,
+      "import_commit": "cefbda477a172ef5048b710b981b58964668fea7"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "49f56b98c88022b1fcab0b37aa7608d473dd77c3",
+      "source_date": "2026-12-09T15:02:49+03:30",
+      "sha256_manifest": "58a5f750a8e4c675994156331a657b0000eed7fdabf011e22b994f0496ed8d63",
+      "files": 48,
+      "import_commit": "103190ff2a7cb3ba47e2adb61f8f34e8f17e8102"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "07d35efa043a6a3fffc31e65e4751c48b6fd239e",
+      "source_date": "2026-12-09T15:10:51+03:30",
+      "sha256_manifest": "3706e857c81892c148dc63865bb803d5f86c6dfae48d8613ecbcb89a14cda69c",
+      "files": 48,
+      "import_commit": "5cd734ccbbe48157038c74ad2e8e9c1bd0201bd1"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "446fc0ce53221918156fb8e1b92e815d8ff3d20d",
+      "source_date": "2026-12-09T15:17:30+03:30",
+      "sha256_manifest": "c5a04f109cd59b09509d90622eed960d48e68fc567f28de9015bd161b6072a74",
+      "files": 48,
+      "import_commit": "35d357714fe441579c0eb6728deb9de67f6dff79"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "1bc3e6335c7f5c94b1b37a7676874b6657df04fd",
+      "source_date": "2026-12-09T15:21:18+03:30",
+      "sha256_manifest": "340fdd136e5d3569c384d645380b2f981b7ac742b05d5b4da3d9c3a2a5407fea",
+      "files": 48,
+      "import_commit": "68540799498fc123dfcde65eaf8541a7a58d1bac"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "416621a5a235f609cf817608fbef81d92e3b2391",
+      "source_date": "2026-12-09T15:46:56+03:30",
+      "sha256_manifest": "0da5c7ee5a9a388d8c6565a5a38a1b261565cb3c09be5d8ae2d15e32835ca073",
+      "files": 48,
+      "import_commit": "83fa5104af4ced9fbcd448f1ac21c9dbc4278337"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "7de2e47521f632716ecb66d417173cd1db464b54",
+      "source_date": "2026-12-09T15:48:29+03:30",
+      "sha256_manifest": "e0f2d54c9f7b74c3aee01835a3642a1210b3750fe0667ccfadab7c9a1b9e4b0c",
+      "files": 48,
+      "import_commit": "8e1fbd8e8254883362945e52776d0ece5693acd2"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "0bd6e3680239a67776d25ca3756cc61f388d9de4",
+      "source_date": "2026-12-09T15:55:11+03:30",
+      "sha256_manifest": "5389400893a2876b4c416ac78574c887ca74f8b230303960317335e8d20a6867",
+      "files": 48,
+      "import_commit": "4af905e4638a15d087ffc0ee75231945f2bfb0b3"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "e57e5804a1cd1637fdc84927de98fcd37f712a6d",
+      "source_date": "2026-12-18T02:42:53+03:30",
+      "sha256_manifest": "f2b8182ba42be69dc3879a61f56f6f22342d726a0bd72bffcd04dbf65d7092c3",
+      "files": 49,
+      "import_commit": "2cb7fd6a1486534233f70dfb9786ce472e14436d"
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "83c1c3f2d74cd928bcac79ced500e8b786b559f3",
+      "source_date": "2026-12-18T02:42:55+03:30",
+      "sha256_manifest": "f2b8182ba42be69dc3879a61f56f6f22342d726a0bd72bffcd04dbf65d7092c3",
+      "files": 49,
+      "import_commit": "2cb7fd6a1486534233f70dfb9786ce472e14436d",
+      "duplicate": true
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "e682c4988f6f96b3adfdd536dafeabbdc398c523",
+      "source_date": "2026-12-18T13:33:11+03:30",
+      "sha256_manifest": "f2b8182ba42be69dc3879a61f56f6f22342d726a0bd72bffcd04dbf65d7092c3",
+      "files": 49,
+      "import_commit": "2cb7fd6a1486534233f70dfb9786ce472e14436d",
+      "duplicate": true
+    },
+    {
+      "source": "github-omegashell",
+      "revision": "58cf6472815d3d68a430ed28ead5fb117455569c",
+      "source_date": "2026-12-19T08:16:35+03:30",
+      "sha256_manifest": "f2b8182ba42be69dc3879a61f56f6f22342d726a0bd72bffcd04dbf65d7092c3",
+      "files": 49,
+      "import_commit": "2cb7fd6a1486534233f70dfb9786ce472e14436d",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "a1ae0d541e14e95edb6b45201daf0664bfcf6304",
+      "source_date": "2026-12-03T16:25:43+03:30",
+      "sha256_manifest": "2cc46d6d0a134cd6e719429e4c381d6938cb03fe056a60d39f3e636b01f9e6e5",
+      "files": 20,
+      "import_commit": "e9d86cd9e3a67f4dd440beb354428739a8fb73ea"
+    },
+    {
+      "source": "server-release",
+      "revision": "4cf7d80571781a7cf5bd11bb571b0278bbbf2a91",
+      "source_date": "2026-12-06T12:40:15+03:30",
+      "sha256_manifest": "7361848c1b50e79326758aefd8ef1c4dbb6c7829a16040b0aaf1286146cbbe4f",
+      "files": 20,
+      "import_commit": "e9981d6faf7d33650eaeecace7c5a3345b485cb7"
+    },
+    {
+      "source": "server-release",
+      "revision": "a652145d659e931ea6e7cd4a97f1782902a18d55",
+      "source_date": "2026-12-09T11:32:17+03:30",
+      "sha256_manifest": "7361848c1b50e79326758aefd8ef1c4dbb6c7829a16040b0aaf1286146cbbe4f",
+      "files": 20,
+      "import_commit": "e9981d6faf7d33650eaeecace7c5a3345b485cb7",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "3dbc1a2ba2d998df59dac9820687db8375f55e30",
+      "source_date": "2026-12-09T11:42:22+03:30",
+      "sha256_manifest": "7361848c1b50e79326758aefd8ef1c4dbb6c7829a16040b0aaf1286146cbbe4f",
+      "files": 20,
+      "import_commit": "e9981d6faf7d33650eaeecace7c5a3345b485cb7",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "964ee59208226abf35038caadfc6c9138b818a78",
+      "source_date": "2026-12-09T13:49:13+03:30",
+      "sha256_manifest": "7361848c1b50e79326758aefd8ef1c4dbb6c7829a16040b0aaf1286146cbbe4f",
+      "files": 20,
+      "import_commit": "e9981d6faf7d33650eaeecace7c5a3345b485cb7",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "8c8da5c9b48135953a69090e25b32d92b0b59a26",
+      "source_date": "2026-12-09T14:01:21+03:30",
+      "sha256_manifest": "7361848c1b50e79326758aefd8ef1c4dbb6c7829a16040b0aaf1286146cbbe4f",
+      "files": 20,
+      "import_commit": "e9981d6faf7d33650eaeecace7c5a3345b485cb7",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "5e4199af43e6b80a5326fa6d7ca98c0662263163",
+      "source_date": "2026-12-09T14:17:51+03:30",
+      "sha256_manifest": "7361848c1b50e79326758aefd8ef1c4dbb6c7829a16040b0aaf1286146cbbe4f",
+      "files": 20,
+      "import_commit": "e9981d6faf7d33650eaeecace7c5a3345b485cb7",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "b8c0f3f5a7400929d29922a58a88877a3cbe5f12",
+      "source_date": "2026-12-09T14:26:32+03:30",
+      "sha256_manifest": "7361848c1b50e79326758aefd8ef1c4dbb6c7829a16040b0aaf1286146cbbe4f",
+      "files": 20,
+      "import_commit": "e9981d6faf7d33650eaeecace7c5a3345b485cb7",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "6646bbab361be0ff0c06a1ed1fd56c95d2d9f12c",
+      "source_date": "2026-12-09T14:30:27+03:30",
+      "sha256_manifest": "0bc4f9abf3dc345f4160ffbf3ae0199f335a04ab61d59ff53997aae28a7daa8b",
+      "files": 20,
+      "import_commit": "a4213df83a4a15f7e9cee658438ee4a5c49f06d6"
+    },
+    {
+      "source": "server-release",
+      "revision": "53a440ebecec67c8103c48bbe463771e8bb44781",
+      "source_date": "2026-12-09T14:42:24+03:30",
+      "sha256_manifest": "a66494c2f0446b827fb6bbe22224449bb0e7ac3adcb93fcbf8f54a3613c96963",
+      "files": 20,
+      "import_commit": "100504091eaa30c083de7712b13c8e11a66a960c"
+    },
+    {
+      "source": "server-release",
+      "revision": "fc1bcccc2e6849aaa116d5166cc6803ea41bd088",
+      "source_date": "2026-12-09T14:45:13+03:30",
+      "sha256_manifest": "95626741c4d0f7cc5894d68aa2fd634eb750be199878a065cd5b142e5ce51fdb",
+      "files": 20,
+      "import_commit": "04742408fb53635cc0c76945fb14c020c8b5bc08"
+    },
+    {
+      "source": "server-release",
+      "revision": "4c4146bd1034bf81117bb3015f1e0a5c6dac92a8",
+      "source_date": "2026-12-09T14:53:01+03:30",
+      "sha256_manifest": "e2a52d95217b6da456f860f3d33cf522beabb983723dc564ab68c792d6f7bc9c",
+      "files": 20,
+      "import_commit": "df37e78fdca77436c3955940026f3a3b066560d0"
+    },
+    {
+      "source": "server-release",
+      "revision": "07d35efa043a6a3fffc31e65e4751c48b6fd239e",
+      "source_date": "2026-12-09T15:10:51+03:30",
+      "sha256_manifest": "879bbe780fc90a2dc0c25cb666f2ff21ff1a05782516f024a8859f0d2da5ea45",
+      "files": 20,
+      "import_commit": "78e299df420db30a51bb645e0d43e1d9d1680fd0"
+    },
+    {
+      "source": "server-release",
+      "revision": "446fc0ce53221918156fb8e1b92e815d8ff3d20d",
+      "source_date": "2026-12-09T15:17:30+03:30",
+      "sha256_manifest": "c6c78989b966b5f28a3478ce4878aa0452f77d1e2500b7247d3ecc796501998e",
+      "files": 20,
+      "import_commit": "2d7ce8fa7d4f028aea2e0de678dbdd713638537f"
+    },
+    {
+      "source": "server-release",
+      "revision": "1bc3e6335c7f5c94b1b37a7676874b6657df04fd",
+      "source_date": "2026-12-09T15:21:18+03:30",
+      "sha256_manifest": "8131412296078ccca7e5f2b543293e6fd729b575c9adde37cdc8ae7a259239cb",
+      "files": 20,
+      "import_commit": "68740f84fbf7cfcdba82fa0f7d30c5bb4f504bd3"
+    },
+    {
+      "source": "server-release",
+      "revision": "7de2e47521f632716ecb66d417173cd1db464b54",
+      "source_date": "2026-12-09T15:48:29+03:30",
+      "sha256_manifest": "6d1987ab1389cfce3a753fb309447c5b39d97ad2147a698e2130ddcaaee54121",
+      "files": 20,
+      "import_commit": "aa063c0a1c0d5e7eece24a1148373d53e0e0fe97"
+    },
+    {
+      "source": "server-release",
+      "revision": "0bd6e3680239a67776d25ca3756cc61f388d9de4",
+      "source_date": "2026-12-09T15:55:11+03:30",
+      "sha256_manifest": "6d1987ab1389cfce3a753fb309447c5b39d97ad2147a698e2130ddcaaee54121",
+      "files": 20,
+      "import_commit": "aa063c0a1c0d5e7eece24a1148373d53e0e0fe97",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "e00027074e6255e795ca5b4757c5c16a5816e3e3",
+      "source_date": "2026-12-13T19:12:05+03:30",
+      "sha256_manifest": "26ca6388672600c9e930d806f212767a11b7195853198b501c214baaf190624c",
+      "files": 20,
+      "import_commit": "e3aba14eba86b437daf120c18f376fe761b18558"
+    },
+    {
+      "source": "server-release",
+      "revision": "5eda48aa86e9b3d8424c2f2ca6c64e57f80262aa",
+      "source_date": "2026-12-14T11:12:22+03:30",
+      "sha256_manifest": "26ca6388672600c9e930d806f212767a11b7195853198b501c214baaf190624c",
+      "files": 20,
+      "import_commit": "e3aba14eba86b437daf120c18f376fe761b18558",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "7c219b902071f8e0245b7917e120079fbfdc15eb",
+      "source_date": "2026-12-14T11:38:26+03:30",
+      "sha256_manifest": "26ca6388672600c9e930d806f212767a11b7195853198b501c214baaf190624c",
+      "files": 20,
+      "import_commit": "e3aba14eba86b437daf120c18f376fe761b18558",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "c70353c82fc4f58516ce356b002ab331ca408a8d",
+      "source_date": "2026-12-14T12:18:30+03:30",
+      "sha256_manifest": "26ca6388672600c9e930d806f212767a11b7195853198b501c214baaf190624c",
+      "files": 20,
+      "import_commit": "e3aba14eba86b437daf120c18f376fe761b18558",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "032e6f0c217e2ea2f961bd2593b27e7fb8dc9320",
+      "source_date": "2026-12-14T12:38:02+03:30",
+      "sha256_manifest": "26ca6388672600c9e930d806f212767a11b7195853198b501c214baaf190624c",
+      "files": 20,
+      "import_commit": "e3aba14eba86b437daf120c18f376fe761b18558",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "28739d34fdbb8cc542c7e257613cea14e90b7146",
+      "source_date": "2026-12-14T12:39:55+03:30",
+      "sha256_manifest": "26ca6388672600c9e930d806f212767a11b7195853198b501c214baaf190624c",
+      "files": 20,
+      "import_commit": "e3aba14eba86b437daf120c18f376fe761b18558",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "61c4d26fa43c1d2bf5fcebf8394366367031a483",
+      "source_date": "2026-12-14T15:37:27+03:30",
+      "sha256_manifest": "26ca6388672600c9e930d806f212767a11b7195853198b501c214baaf190624c",
+      "files": 20,
+      "import_commit": "e3aba14eba86b437daf120c18f376fe761b18558",
+      "duplicate": true
+    },
+    {
+      "source": "server-release",
+      "revision": "9e2bd05825ada05c47962b8cd41097c0e3fb84a8",
+      "source_date": "2026-12-14T15:42:25+03:30",
+      "sha256_manifest": "26ca6388672600c9e930d806f212767a11b7195853198b501c214baaf190624c",
+      "files": 20,
+      "import_commit": "e3aba14eba86b437daf120c18f376fe761b18558",
+      "duplicate": true
+    },
+    {
+      "source": "server-baseline",
+      "revision": "2146560f186430b51443c957fd19b014eb9ad659",
+      "source_date": "2026-12-14T15:49:19+03:30",
+      "sha256_manifest": "26ca6388672600c9e930d806f212767a11b7195853198b501c214baaf190624c",
+      "files": 20,
+      "import_commit": "e6661d486e9bf4da961876b57aa7fdfdb9a4785e"
+    }
+  ]
+}
