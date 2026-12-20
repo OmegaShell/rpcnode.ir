@@ -1,6 +1,6 @@
 {
-  "name": "OmegaShell R&D",
-  "short_name": "Omega R&D",
+  "name": "OmegaShell",
+  "short_name": "OmegaShell",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

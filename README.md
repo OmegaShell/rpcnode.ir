@@ -14,7 +14,7 @@ It is designed to provide a unified entry point for multi-blockchain RPC infrast
 
 <img src="https://raw.githubusercontent.com/OmegaShell/.github/main/profile/assets/maturity-3.svg" width="156" alt="Application — 3/6"/> **Application · 3/6** — R&D publication application
 
-R&D v0.2 adds a nine-product dashboard, preserving the four existing implementations and the shared chat client. The five new routes are explicitly labeled development previews; they do not imply operational services.
+OmegaShell v0.2 adds a nine-product dashboard, preserving the four existing implementations and the shared chat client. The five new routes are explicitly labeled development previews; they do not imply operational services.
 
 **Source strategy:** [Distribution](https://github.com/OmegaShell/OmegaShell) · [GitHub Pages baseline](https://omegashell.github.io/rpcnode.ir/). This domain is experimental, not commercial; production acceptance is separate.
 
@@ -41,7 +41,7 @@ Experimental R&D publication; commercial deployment is a separate product-owner 
 
 [rpcnode.ir](https://rpcnode.ir) · [OmegaShell ecosystem](https://github.com/OmegaShell)
 
-## R&D v0.2
+## OmegaShell v0.2
 
 GitHub is the source of truth. Publish a commit first; deploy only a fresh checkout of that exact commit to the R&D environment. The product owner independently reviews, tests and optionally applies a version to Production after notification by the Watcher. No automatic production promotion.
 
