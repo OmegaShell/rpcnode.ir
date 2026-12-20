@@ -10,9 +10,6 @@ html[lang=en] .actions .icon-label{direction:ltr}
 .actions .square svg{width:21px;height:21px;display:block}
 .actions .locale-control select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0;appearance:none;-webkit-appearance:none}
 .locale-control:focus-within{outline:2px solid #2563eb;outline-offset:3px}
-.theme-toggle .moon{display:block}.theme-toggle .sun{display:none}
-:root[data-theme=dark] .theme-toggle .moon{display:none}
-:root[data-theme=dark] .theme-toggle .sun{display:block}
 .drawer{inset-inline-end:auto;right:0}
 .dashboard{padding-top:8px;padding-bottom:12px}
 .dashboard .hero{padding:10px 0 15px}
@@ -57,3 +54,31 @@ html[lang=en] .actions .icon-label{direction:ltr}
 }
 @media(max-width:360px){.brand img{width:23px;height:23px}.actions{gap:3px}.actions .square{width:30px}.actions .account-control{min-width:34px}.actions .icon-label{font-size:8px}}
 @media(max-width:600px) and (max-height:660px){.dashboard .hero .core img{width:42px;height:42px}.dashboard .product img{width:30px;height:30px}.dashboard .hero h1{font-size:16px}.dashboard .product{padding:4px 2px}.dashboard .hero{padding:4px 0 6px}}
+
+/* Aligned five-button header and compact product navigation. */
+body>header{--control:46px;--icon:24px;min-width:0}
+body>header .brand{min-width:0;white-space:nowrap;flex-shrink:1}
+body>header .brand img{flex:none}
+.actions{flex:none;align-items:center}
+.actions>.btn{box-sizing:border-box;display:grid;grid-template-rows:var(--icon) 11px;grid-template-columns:1fr;align-content:center;justify-items:center;align-items:center;gap:2px;width:var(--control);height:var(--control);min-width:var(--control);min-height:var(--control);padding:0;flex:none;overflow:hidden}
+.actions>.btn>img,.actions>.btn>svg{width:var(--icon);height:var(--icon);grid-row:1;grid-column:1;display:block;object-fit:contain}
+.actions>.btn>.icon-label{grid-row:2;grid-column:1;font-size:9px;line-height:11px;display:block;margin:0}
+.actions>.locale-control select{margin:0;min-width:0;min-height:0;border:0}
+.drawer{width:min(270px,76vw);padding:14px;max-width:100%;overscroll-behavior:contain}
+.drawer>header{padding:0 0 10px;gap:6px;flex-wrap:nowrap}
+.drawer>header .close{min-width:34px;width:34px;height:34px;min-height:34px;padding:0}
+.drawer .product-menu{gap:2px}
+.drawer .product-menu .product-menu-item{direction:ltr;display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:31px;border:0;border-radius:6px;padding:3px 6px;font:500 13px/1.2 Outfit,system-ui,sans-serif}
+.drawer .product-menu-item img{width:24px;height:24px;flex:none}
+.drawer .product-menu-item:hover,.drawer .product-menu-item:focus-visible{background:var(--bg)}
+.drawer h2{margin:12px 0 6px}
+@media(max-width:600px){
+ body>header{--control:40px;--icon:22px;padding:8px 8px;gap:4px}
+ body>header .brand{font-size:clamp(10px,2.9vw,13px);gap:4px}
+ .actions{gap:3px}
+ .actions>.btn{border-radius:8px}
+ .drawer{width:min(250px,76vw);padding:12px}
+ .drawer .product-menu .product-menu-item{min-height:29px;font-size:12px;padding:2px 6px}
+ .drawer .product-menu-item img{width:23px;height:23px}
+}
+@media(max-width:350px){body>header{--control:35px;--icon:20px;padding:6px;gap:3px}.actions{gap:2px}.actions>.btn>.icon-label{font-size:8px}body>header .brand img{width:23px;height:23px}}

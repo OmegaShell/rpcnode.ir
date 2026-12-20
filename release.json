@@ -24,7 +24,8 @@
       "name": "OmegaPsi",
       "stage": "Plugin",
       "level": 5,
-      "page": "existing implementation"
+      "page": "existing live gateway",
+      "url": "https://omegashell.omegadn.ir/psi/"
     },
     {
       "id": "theta",
