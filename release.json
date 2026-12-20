@@ -1,0 +1,72 @@
+{
+  "version": "rd-v0.2",
+  "environment": "R&D",
+  "publication_domain": "rpcnode.ir",
+  "product_versions_developed_in": "OmegaLab",
+  "commercial_acceptance": "not confirmed",
+  "products": [
+    {
+      "id": "pi",
+      "name": "OmegaPi",
+      "stage": "Plugin",
+      "level": 5,
+      "page": "existing implementation"
+    },
+    {
+      "id": "xi",
+      "name": "OmegaXi",
+      "stage": "Application",
+      "level": 3,
+      "page": "status preview"
+    },
+    {
+      "id": "psi",
+      "name": "OmegaPsi",
+      "stage": "Plugin",
+      "level": 5,
+      "page": "existing implementation"
+    },
+    {
+      "id": "theta",
+      "name": "OmegaTheta",
+      "stage": "Development",
+      "level": 2,
+      "page": "status preview"
+    },
+    {
+      "id": "tau",
+      "name": "OmegaTau",
+      "stage": "Application",
+      "level": 3,
+      "page": "existing implementation"
+    },
+    {
+      "id": "phi",
+      "name": "OmegaPhi",
+      "stage": "Application",
+      "level": 3,
+      "page": "existing implementation"
+    },
+    {
+      "id": "iota",
+      "name": "OmegaIota",
+      "stage": "Development",
+      "level": 2,
+      "page": "status preview"
+    },
+    {
+      "id": "mu",
+      "name": "OmegaMu",
+      "stage": "Development",
+      "level": 2,
+      "page": "status preview"
+    },
+    {
+      "id": "delta",
+      "name": "OmegaDelta",
+      "stage": "Service",
+      "level": 4,
+      "page": "status preview"
+    }
+  ]
+}

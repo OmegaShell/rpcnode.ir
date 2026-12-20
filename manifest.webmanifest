@@ -1,0 +1,14 @@
+{
+  "name": "OmegaShell R&D",
+  "short_name": "Omega R&D",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "assets/omega.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
