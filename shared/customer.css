@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Vazirmatn:wght@400;600&display=swap');
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+section,#launch{position:fixed;z-index:2147483000;background:var(--panel,#fff);color:var(--ink,#182333);font:14px Vazirmatn,system-ui,sans-serif}
+section{inset:0;display:grid;grid-template-columns:255px 1fr;grid-template-rows:auto 1fr;overflow:hidden}
+header,form>div,#actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+header{grid-column:1/-1;padding:14px;border-bottom:1px solid var(--line)}
+strong{font:700 17px Comfortaa,sans-serif;margin-inline-end:auto}
+button,a,select,input,textarea{font:inherit;color:inherit;background:var(--bg,#eee);border:none;padding:7px 11px;border-radius:10px;text-decoration:none;max-width:100%}
+button,a{cursor:pointer}
+button:hover,a:hover,.active{outline:1px solid #d90c05}
+#send,#launch,#new{background:#d90c05;color:white}
+aside{background:var(--bg);padding:16px;overflow:auto}
+#search{background:var(--panel);width:100%;margin-bottom:12px}
+nav button{display:block;text-align:start;width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:5px 0}
+main{display:flex;flex-direction:column;min-height:0;min-width:0;padding:12px;width:min(100%,840px);margin:auto;height:100%}
+#actions{font-size:12px}
+#log{flex:1;overflow:auto;padding:10px}
+article{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;margin:12px 0;padding:12px}
+.user{background:var(--bg);width:fit-content;max-width:88%;border-radius:16px}
+.user button{float:right;padding:0 8px}
+pre{direction:ltr;background:#152237;color:white;overflow:auto;padding:12px;border-radius:10px}
+form{padding:10px;border:1px solid var(--line);border-radius:16px}
+textarea{width:100%;resize:none;background:transparent}
+select{margin-inline-end:auto;max-width:45%}
+footer{font-size:12px;padding:6px;text-align:center;overflow-wrap:anywhere}
+output{color:var(--accent)}
+#launch{bottom:18px;right:18px;border-radius:50%;font-size:22px}
+.mini{inset:auto 12px 12px auto;width:min(460px,96vw);height:min(650px,95dvh);box-shadow:0 12px 45px #0003;border-radius:18px;grid-template-columns:100%}
+.mini aside,.mini #actions,.mini #theme,.mini #language{display:none}
+@media(max-width:680px){
+section{grid-template-columns:100%;grid-template-rows:auto auto 1fr}
+aside{padding:6px 12px}
+#search{width:60%;margin:0}
+nav{display:flex;overflow:auto}
+nav button{flex:none;width:auto;max-width:75%;margin:3px}
+.mini{grid-template-rows:auto 1fr}
+header{padding:8px}
+button,a{padding:6px 8px}
+}

@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   if (document.querySelector('omega-agent-chat')) return;
+  if(location.hostname !== "omegashell.github.io" && location.protocol.startsWith("http")) return customerChat();
   const locale = document.documentElement.hasAttribute('data-omega-i18n') ? window.OmegaLocale : null;
   const chatDictionary = {"fa":{"open":"باز کردن دستیار امگا","dialog":"گفتگو با امگا","agent":"دستیار امگا","reset":"گفتگوی جدید","close":"بستن گفتگو","write":"پیام به امگا","placeholder":"از امگا بپرسید…","send":"ارسال","caption":"دستیار عمومی هوش مصنوعی. اطلاعات شخصی یا مالی را وارد نکنید. تاریخچه در همین تب می‌ماند؛ عبارت جست‌وجوی وب به سرویس جست‌وجو ارسال می‌شود.","interrupted":"پیام قبلی هنگام جابه‌جایی قطع شد. برای جلوگیری از ارسال تکراری، خودکار دوباره ارسال نمی‌شود.","working":"امگا در حال پاسخ‌گویی است…","busy":"سرویس مشغول است (HTTP {code}). پیام محفوظ است؛ پس از آزاد شدن سرویس دوباره ارسال کن.","invalid":"پاسخ معتبر دریافت نشد (HTTP {code}).","timeout":"زمان انتظار پایان یافت؛ ممکن است پردازش سرور هنوز ادامه داشته باشد. پیام دوباره ارسال نشده است.","network":"ارتباط مرورگر با API ناموفق بود (شبکه یا CORS). پیام محفوظ است.","failure":"ارتباط ناموفق بود."},"en":{"open":"Open Omega Agent","dialog":"Chat with Omega","agent":"Omega Agent","reset":"New chat","close":"Close chat","write":"Write to Omega","placeholder":"Ask Omega...","send":"Send","caption":"Public AI assistant. Do not share personal or financial information. History stays in this tab; web search queries are sent to the search provider.","interrupted":"The previous request was interrupted during navigation. It will not be resent automatically.","working":"Omega is responding…","busy":"The service is busy (HTTP {code}). Your message is saved; retry when the service is available.","invalid":"No valid response received (HTTP {code}).","timeout":"The request timed out; the server may still be processing it. The message was not resent.","network":"The API connection failed (network or CORS). Your message is saved.","failure":"The connection failed."},"ar":{"open":"فتح مساعد أوميغا","dialog":"المحادثة مع أوميغا","agent":"مساعد أوميغا","reset":"محادثة جديدة","close":"إغلاق المحادثة","write":"اكتب إلى أوميغا","placeholder":"اسأل أوميغا…","send":"إرسال","caption":"مساعد ذكاء اصطناعي عام. لا تشارك معلومات شخصية أو مالية. يبقى السجل في هذه التبويبة؛ ترسل عبارة البحث إلى مزود البحث.","interrupted":"انقطع الطلب السابق أثناء التنقل. لن يُعاد إرساله تلقائيًا.","working":"أوميغا يجيب الآن…","busy":"الخدمة مشغولة (HTTP {code}). رسالتك محفوظة؛ أعد المحاولة عند توفر الخدمة.","invalid":"لم يتم تلقي رد صالح (HTTP {code}).","timeout":"انتهت مهلة الانتظار؛ قد يستمر الخادم في معالجة الطلب. لم تُعد إرسال الرسالة.","network":"فشل الاتصال بواجهة API (الشبكة أو CORS). رسالتك محفوظة.","failure":"فشل الاتصال."}};
   if(locale) locale.register('chat',chatDictionary);
@@ -114,4 +115,194 @@
   document.querySelector('.core')?.addEventListener('click',()=>open());
   const mainPrompt=document.querySelector('.prompt');
   if(mainPrompt) mainPrompt.addEventListener('submit',e=>{e.preventDefault();const el=mainPrompt.querySelector('input');if(el?.value.trim()&&!busy){const message=el.value;el.value='';submit(message);}});
+
+  function customerChat(){
+    const full=document.documentElement.hasAttribute('data-full-chat');
+    const host=document.createElement('omega-agent-chat');
+    document.body.append(host);
+    const ui=host.attachShadow({mode:'open'});
+    ui.innerHTML=`
+    <link rel="stylesheet" href="/shared/customer.css">
+    <button id="launch" hidden>Ω</button>
+    <section hidden>
+      <header>
+        <img src="/assets/omega-ai.svg" width="30" alt=""><strong>Omega AI</strong>
+        <button id="new" data-t="New chat|جدید"></button>
+        <button id="theme" aria-label="Theme">◐</button>
+        <button id="language"></button>
+        <a href="${full?'/':'/ai.html'}" data-t="${full?'Dashboard|پیشخوان':'Expand|تمام صفحه'}"></a>
+        <button id="close" aria-label="Close">×</button>
+      </header>
+      <aside>
+        <input id="search" type="search">
+        <label><input id="archive" type="checkbox"><span data-t="Archived|بایگانی"></span></label>
+        <nav></nav>
+      </aside>
+      <main>
+        <div id="actions">
+          <button id="rename" data-t="Rename|تغییر عنوان"></button>
+          <button id="category" data-t="Category|گروه"></button>
+          <button id="move"></button>
+          <button id="remove" data-t="Delete|حذف"></button>
+        </div>
+        <div id="log" role="log"></div>
+        <output></output>
+        <form>
+          <textarea rows="2" maxlength="4000" dir="auto" required></textarea>
+          <div><select aria-label="Model"></select>
+          <button id="retry" type="button" data-t="Resend|ارسال دوباره"></button>
+          <button id="send" data-t="Send|ارسال"></button>
+          <button id="stop" type="button" hidden data-t="Stop|توقف"></button></div>
+        </form>
+        <footer></footer>
+      </main>
+    </section>`;
+    const $=q=>ui.querySelector(q);
+    const panel=$('section'), field=$('textarea'), log=$('#log'), model=$('select');
+    panel.className=full?'full':'mini';
+    $('#close').hidden=!full?false:true;
+    const lang=()=>document.documentElement.lang==='en';
+    const tr=s=>s.split('|')[lang()?0:1];
+    let me, chats=[], current, controller, busy=false, last='', ready=false;
+    function labels(){
+      panel.dir=lang()?'ltr':'rtl';
+      ui.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
+      $('#language').textContent=tr('فا|EN');
+      field.placeholder=tr('Message Omega…|از امگا بپرسید…');
+      $('#search').placeholder=tr('Search title or category|جستجوی عنوان یا گروه');
+      $('#move').textContent=tr(current?.archived?'Restore|بازگردانی':'Archive|بایگانی');
+      if(me)$('footer').textContent=me.user+' · '+tr('Usage|مصرف')+' '+JSON.stringify(me.usage)+' · '+tr('Credit|اعتبار')+' '+JSON.stringify(me.balance);
+    }
+    window.addEventListener('omega:locale',labels);
+    $('#theme').onclick=()=>window.OmegaTheme?.set(OmegaTheme.get()==='dark'?'light':'dark');
+    $('#language').onclick=()=>window.OmegaLocale?.set(lang()?'fa':'en');
+    function controls(){
+      ui.querySelectorAll('button,input,select').forEach(el=>el.disabled=busy);
+      $('#stop').hidden=!controller;
+      $('#stop').disabled=false;
+      $('#send').hidden=!!controller;
+      $('#retry').hidden=!last;
+      $('#actions').hidden=!current;
+      labels();
+    }
+    async function run(fn){
+      if(busy)return;
+      busy=true; controls(); $('output').textContent='';
+      try {await fn();}
+      catch(err){
+        $('output').textContent=err.name==='AbortError'?tr('Stopped locally|نمایش متوقف شد'):tr('Request failed. Refresh to recover.|خطای درخواست. صفحه را تازه کنید.')+' '+(err.status||'');
+      }finally{busy=false;controller=null;controls();}
+    }
+    async function api(path,method='GET',body,stream=false){
+      const res=await fetch('/api/'+path,{method,cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:controller?.signal});
+      if(!res.ok)throw Object.assign(Error(),{status:res.status});
+      if(stream)return res.body.pipeThrough(new TextDecoderStream()).getReader();
+      if(method==='DELETE'||res.status===204)return;
+      return res.json();
+    }
+    const key=()=> 'omega.active.'+me.user;
+    const path=()=> 'chats/'+encodeURIComponent(current.id);
+    function draw(){
+      $('nav').replaceChildren();
+      for(const c of chats){
+        const title=[c.category,c.title||'…'].filter(Boolean).join(' / ');
+        if(Boolean(c.archived)!==$('#archive').checked||!title.toLowerCase().includes($('#search').value.toLowerCase()))continue;
+        const b=document.createElement('button');
+        b.textContent=title;b.dir='auto';b.classList.toggle('active',c.id===current?.id);
+        b.onclick=()=>run(()=>choose(c));$('nav').append(b);
+      }
+    }
+    function message(role,text){
+      const el=document.createElement('article');
+      el.classList.toggle('user',role==='user');el.dir='auto';
+      if(role==='user'){
+        last=text;
+        const edit=document.createElement('button');edit.textContent='✎';edit.ariaLabel=tr('Edit as new message|ویرایش و ارسال مجدد');
+        edit.onclick=()=>{field.value=text;field.focus()};el.append(edit);
+      }
+      const content=document.createElement('span');
+      el.append(content);log.append(el);
+      return value=>{
+        content.replaceChildren();
+        value.split('```').forEach((part,i)=>{
+          const node=document.createElement(i%2?'pre':'span');
+          node.textContent=part;content.append(node);
+        });
+        log.scrollTop=log.scrollHeight;
+      };
+    }
+    async function choose(c){
+      const turns=c?await api('chats/'+encodeURIComponent(c.id)):[];
+      current=c;sessionStorage.setItem(key(),c?.id||'');
+      field.value='';last='';log.replaceChildren();
+      for(const t of turns)message(t.role,t.text)(t.text);
+      draw();
+    }
+    async function refresh(){
+      me=await api('me');chats=await api('chats');
+      const previous=sessionStorage.getItem(key()+'.model');
+      model.replaceChildren(...me.models.map(m=>new Option(m,m)));
+      if(me.models.includes(previous))model.value=previous;
+      current=chats.find(c=>c.id===current?.id);draw();
+    }
+    model.onchange=()=>sessionStorage.setItem(key()+'.model',model.value);
+    async function init(){
+      await refresh();
+      await choose(chats.find(c=>String(c.id)===sessionStorage.getItem(key())));
+      ready=true;
+    }
+    function open(){
+      panel.hidden=false;$('#launch').hidden=true;
+      if(!ready)return run(init);
+    }
+    function close(){panel.hidden=true;$('#launch').hidden=false;}
+    async function submit(text){
+      if(!text.trim()||busy)return;
+      panel.hidden=false;$('#launch').hidden=true;
+      field.value=text;
+      await run(async()=>{
+        if(!ready){await init();field.value=text;}
+        if(!current){
+          current=await api('chats','POST',{});
+          sessionStorage.setItem(key(),current.id);
+        }
+        controller=new AbortController();controls();
+        const reader=await api(path(),'POST',{text,model:model.value},true);
+        field.value='';message('user',text)(text);
+        const update=message('assistant','');let reply='';
+        while(true){
+          const {done,value}=await reader.read();
+          if(done)break;
+          reply+=value;update(reply);
+        }
+        await refresh();
+      });
+    }
+    $('#stop').onclick=()=>controller?.abort();
+    $('#launch').onclick=open;$('#close').onclick=close;
+    $('#new').onclick=()=>run(async()=>{if(!ready)await init();await choose()});
+    $('#search').oninput=$('#archive').onchange=draw;
+    $('#retry').onclick=()=>submit(last);
+    $('form').onsubmit=e=>{e.preventDefault();submit(field.value)};
+    field.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit(field.value)}};
+    function patch(body){return run(async()=>{await api(path(),'PATCH',body);await refresh()})}
+    for(const [id,k] of [['rename','title'],['category','category']]){
+      $('#'+id).onclick=()=>{
+        const v=prompt($('#'+id).textContent,current[k]||'');
+        if(v!==null)patch({[k]:v.trim()});
+      };
+    }
+    $('#move').onclick=()=>patch({archived:!current.archived});
+    $('#remove').onclick=()=>{if(confirm(tr('Delete chat?|گفتگو حذف شود؟')))run(async()=>{
+      await api(path(),'DELETE');await choose();await refresh()
+    })};
+    document.querySelector('.core')?.addEventListener('click',open);
+    document.querySelector('.prompt')?.addEventListener('submit',e=>{
+      e.preventDefault();const input=e.currentTarget.querySelector('input');
+      if(!busy){submit(input.value);input.value=''}
+    });
+    window.OmegaChat=Object.freeze({open,close,submit,clear:()=>$('#new').click()});
+    labels();
+    if(full||location.pathname!=='/'&&location.pathname!=='/index.html')open();
+  }
 })();
