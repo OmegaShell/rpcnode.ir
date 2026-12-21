@@ -195,7 +195,7 @@
       }finally{busy=false;controller=null;controls();}
     }
     async function api(path,method='GET',body,stream=false){
-      const res=await fetch(base+'api/'+path,{method,cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:controller?.signal});
+      const res=await fetch(base+'api/'+path,{method,cache:'no-store',headers:{'X-Omega-Lab':'1','Content-Type':'application/json'},body:JSON.stringify(body),signal:controller?.signal});
       if(!res.ok)throw Object.assign(Error(),{status:res.status});
       if(stream)return res.body.pipeThrough(new TextDecoderStream()).getReader();
       if(method==='DELETE'||res.status===204)return;
@@ -304,6 +304,6 @@
     });
     window.OmegaChat=Object.freeze({open,close,submit,clear:()=>$('#new').click()});
     labels();
-    if(full||location.pathname!==base&&location.pathname!==base+'index.html')open();
+    if(full||!location.pathname.startsWith(base+'phi/')&&location.pathname!==base&&location.pathname!==base+'index.html')open();
   }
 })();

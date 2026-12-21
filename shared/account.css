@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap');
+*{box-sizing:border-box}
+body{--tone:#00764c;--dark:#064738;--pale:#def6ea;background:#f3f6f6;color:#172d2a;font:14px/1.9 Vazirmatn,Tahoma,sans-serif;margin:0}
+body.identity{--tone:#2353b3;--dark:#142f63;--pale:#e3edff}
+main{max-width:970px;margin:auto;padding:0 5% 50px}
+header,nav,.line,.brand{display:flex;align-items:center;gap:9px;justify-content:space-between}
+header{padding:20px 0}
+.brand{font:bold 20px system-ui;direction:ltr}
+a{color:var(--tone);text-decoration:none;font-weight:500}
+nav{justify-content:start;gap:16px;margin:12px 0;flex-wrap:wrap}
+.hero{background:linear-gradient(120deg,var(--tone),var(--dark));border-radius:22px;padding:24px;color:white;position:relative;overflow:hidden;isolation:isolate}
+.hero:before{content:'';position:absolute;left:-70px;top:-140px;width:270px;height:270px;border-radius:50%;border:1px solid #ffffff36;box-shadow:0 0 0 22px #ffffff0a,0 0 0 44px #ffffff0a,0 0 0 66px #ffffff0a;z-index:-1}
+h1,h2,p{margin:0}
+h1{font-size:24px}h2{font-size:17px;margin-bottom:6px}
+p,small{color:#52665f}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 8px;gap:7px}
+.stats b{display:block;font:600 26px system-ui}
+.stats span{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+section{background:white;border:1px solid #dee7e3;border-radius:16px;padding:18px;overflow-wrap:anywhere}
+button,.action{font:inherit;color:white;border:0;border-radius:9px;padding:7px 15px;display:inline-block;cursor:pointer;margin-top:8px;background:var(--tone)}
+.hero a{background:white;color:var(--dark)}
+input,select{font:inherit;width:100%;padding:7px 10px;background:#f7faf9;border:1px solid #cddbd7;border-radius:9px}
+label{display:block;margin-top:9px}
+button:disabled{opacity:.6;cursor:default}
+.tag{display:inline-block;background:var(--pale);border-radius:7px;padding:3px 9px;color:var(--tone)}
+.line{padding:8px 0;border-top:1px solid #e8eeec;margin-top:8px;font-size:13px}
+#note{position:sticky;top:5px;background:var(--pale);color:var(--dark);z-index:1;text-align:center}
+#logout{margin:0;background:white;border:1px solid #ccc;color:#963929}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero{padding:18px}.brand{font-size:18px}nav{gap:11px}header{padding:14px 0}}
+[hidden]{display:none!important}

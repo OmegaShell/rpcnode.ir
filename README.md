@@ -48,3 +48,7 @@ GitHub is the source of truth. Publish a commit first; deploy only a fresh check
 This static release requires no build or installation. See [release metadata](release.json). Existing Pi, Psi, Tau and Phi implementations and API endpoints are preserved; five additional pages present honest development status. GitHub Pages previews may not have API CORS permission.
 
 OmegaXi opens the hosted Explorer. OmegaPsi links to psi/ for analytics and API verification. See docs/phase03-handoff.md.
+
+## Shared account demo
+
+The dashboard links to [Iota](iota/) and [Phi](finance/). The existing [accounting application](phi/) keeps its route and local data. Static Pages links to HTTPS login. Only the integrated lab accesses profile and usage data. [Mobile identity](docs/mobile/iota.png) and [mobile finance](docs/mobile/finance.png) were captured from the authenticated demo with personal fields obscured.

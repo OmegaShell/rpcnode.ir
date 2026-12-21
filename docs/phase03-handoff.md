@@ -38,3 +38,9 @@ Publish the static phase03 snapshot to OmegaShell/omega-phase03-preview only. Th
 [Static preview](https://omegashell.github.io/omega-phase03-preview/) · [Private demo](https://omegashell.omegadn.ir/lab/phase03/)
 
 Chromium at 390 × 844 CSS pixels, DPR 2 on Pages: [Dashboard](mobile/dashboard.png), [Drawer](mobile/sidebar.png), [Psi](mobile/psi.png). Drawer content stayed within its width at 320, 360, 390, 430 and 1280 px. HTTPS browser test under /lab/phase03/ai.html recovered the same answer and usage after reload. Use only synthetic prompts on the shared demo account.
+
+## Current live verification — supersedes earlier mock-only results
+
+[Pages](https://omegashell.github.io/omega-phase03-preview/) · [Iota](https://omegashell.omegadn.ir/lab/phase03/iota/) · [Phi](https://omegashell.omegadn.ir/lab/phase03/finance/) · [Accounting](https://omegashell.omegadn.ir/lab/phase03/phi/)
+
+Both lab principals logged in, used SmolLM2, recovered history on reload, saved preferences and logged out. Unknown model denied (403), foreign chat hidden (404), logged-out API denied (401). Iota and Phi matched on mobile Chromium at 390 CSS px. The final OpenMeter subject totals were 5 and 2 successful requests with 95 and 98 trial units remaining. These are test snapshots. Live Keycloak, OpenFGA and OpenMeter replace the previous mocked service boundaries in this lab. Payment, invoicing, wallet ownership and production SSO remain unverified. The existing accounting app rendered for both accounts. Its ledger stays separate.
