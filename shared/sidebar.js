@@ -149,6 +149,11 @@ output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;tex
           add('small',s);add('strong').textContent=f[k]
         }
         add('small','Trial · 1 unit per completed request|آزمایشی · هر درخواست موفق ۱ واحد')
+        if(!f.grant)action('Claim trial package|دریافت بسته آزمایشی',async()=>{
+          await account({claim:true})
+          box.replaceChildren()
+          await controls(id,box)
+        })
         for(const [time,model,status,exported] of f.events.slice(0,6))
           add('div').textContent=[new Date(time).toLocaleDateString(),model,status,exported?'OpenMeter':'…'].join(' · ')
       }else{
@@ -175,9 +180,19 @@ output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;tex
       add('strong').textContent='CID Wallet · Ω.Θ'
       const status=add('output')
       let provider,address,chain
+      function invalidate(){
+        address=null
+        label(status,'Reconnect to refresh|برای نوسازی دوباره متصل شوید')
+      }
       action('Connect / refresh balance|اتصال / نوسازی موجودی',async()=>{
         provider=cid||(window.ethereum?.isCidWallet?window.ethereum:null)
+        address=null
+        status.textContent=''
         if(!provider)return label(status,'CID Wallet extension required|افزونهٔ CID Wallet لازم است')
+        for(const event of ['accountsChanged','chainChanged','disconnect']){
+          provider.removeListener?.(event,invalidate)
+          provider.on?.(event,invalidate)
+        }
         const [a]=await provider.request({method:'eth_requestAccounts'})
         chain=await provider.request({method:'eth_chainId'})
         const balance=await provider.request({method:'eth_getBalance',params:[a,'latest']})
@@ -202,10 +217,10 @@ output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;tex
       for(const [n,v] of [['Ethereum',1],['Polygon',137],['BNB Chain',56]])network.add(new Option(n,v))
       const url=()=> 'https://rpcnode.omegadn.ir/main/evm/'+network.value
       const endpoint=add('output')
-      network.onchange=()=>endpoint.textContent=url()
-      network.onchange()
+      endpoint.textContent=url()
       const block=id==='xi'?input('Block number|شماره بلاک'):null
       const result=add('output')
+      network.onchange=()=>{endpoint.textContent=url();result.textContent=''}
       action(block?'Find block|جست‌وجوی بلاک':'RPC · Latest block|آخرین بلاک RPC',async()=>{
         result.textContent=''
         if(block&&!/^\d+$/.test(block.value))throw Error()
@@ -222,7 +237,16 @@ output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;tex
         if(!r.ok)throw Error()
         result.textContent=JSON.stringify(await r.json(),null,2)
       })
-      pending('Risk, reports and alerts|ریسک، گزارش و هشدار')
+      const tx=input('TRON USDT transaction ID|شناسه تراکنش تتر ترون')
+      action('Risk report|گزارش ریسک',async()=>{
+        result.textContent=''
+        if(!/^[a-f0-9]{64}$/i.test(tx.value))throw Error()
+        const r=await fetch('https://omegashell.omegadn.ir/psi-api/v1/psi/tron/usdt/tx/'+tx.value+'/kyt')
+        if(!r.ok)throw Error()
+        const report=await r.json()
+        result.textContent=JSON.stringify(report,null,2)
+      })
+      pending('Alerts|هشدارها')
     }else pending({tau:'Assets and tokens|مدیریت دارایی‌ها و توکن‌ها',mu:'Messages, contacts and notifications|پیام‌ها، مخاطبان و اعلان‌ها',delta:'Files, storage and sharing|فایل‌ها، فضا و اشتراک‌گذاری'}[id])
   }
   translate()

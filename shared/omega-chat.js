@@ -81,6 +81,7 @@
   for (const turn of state.history) bubble(turn.content,turn.role,turn.sources);
   field.value=state.draft;
   if(interrupted)setStatus('interrupted');
+  if(document.documentElement.hasAttribute("data-full-chat"))state.open=true;
   render();save();
   field.addEventListener('input',()=>{state.draft=field.value;save();});
   launch.onclick=()=>open();shadow.querySelector('.close').onclick=close;reset.onclick=clear;
@@ -186,13 +187,16 @@
       $('#actions').hidden=!current;
       labels();
     }
+    let idle=Promise.resolve();
     async function run(fn){
+      let done;
       if(busy)return;
+      idle=new Promise(resolve=>{done=resolve});
       busy=true; controls(); $('output').textContent='';
       try {await fn();}
       catch(err){
         $('output').textContent=err.name==='AbortError'?tr('Stopped locally|نمایش متوقف شد'):tr('Request failed. Refresh to recover.|خطای درخواست. صفحه را تازه کنید.')+' '+(err.status||'');
-      }finally{busy=false;controller=null;controls();}
+      }finally{busy=false;controller=null;controls();done();}
     }
     async function api(path,method='GET',body,stream=false){
       const res=await fetch(base+'api/'+path,{method,cache:'no-store',headers:{'X-Omega-Lab':'1','Content-Type':'application/json'},body:JSON.stringify(body),signal:controller?.signal});
@@ -304,7 +308,7 @@
     });
     window.OmegaChat=Object.freeze({open,close,submit,clear:()=>$('#new').click(),
       async quick(){
-        if(busy)await new Promise(resolve=>{const poll=setInterval(()=>{if(!busy){clearInterval(poll);resolve()}},100)})
+        await idle;
         if(!ready)await run(init)
         if(!ready)return
         return {models:me.models,model:model.value,chats,
