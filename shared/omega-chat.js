@@ -112,7 +112,7 @@
   shadow.querySelector('form').addEventListener('submit',e=>{e.preventDefault();submit(field.value);});
   window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue='';}});
   window.OmegaChat=Object.freeze({open,close,clear,submit});
-  document.querySelector('.core')?.addEventListener('click',()=>open());
+  document.querySelector('button.core')?.addEventListener('click',()=>open());
   const mainPrompt=document.querySelector('.prompt');
   if(mainPrompt) mainPrompt.addEventListener('submit',e=>{e.preventDefault();const el=mainPrompt.querySelector('input');if(el?.value.trim()&&!busy){const message=el.value;el.value='';submit(message);}});
 
@@ -297,13 +297,22 @@
     $('#remove').onclick=()=>{if(confirm(tr('Delete chat?|گفتگو حذف شود؟')))run(async()=>{
       await api(path(),'DELETE');await choose();await refresh()
     })};
-    document.querySelector('.core')?.addEventListener('click',open);
+    document.querySelector('button.core')?.addEventListener('click',open);
     document.querySelector('.prompt')?.addEventListener('submit',e=>{
       e.preventDefault();const input=e.currentTarget.querySelector('input');
       if(!busy){submit(input.value);input.value=''}
     });
-    window.OmegaChat=Object.freeze({open,close,submit,clear:()=>$('#new').click()});
+    window.OmegaChat=Object.freeze({open,close,submit,clear:()=>$('#new').click(),
+      async quick(){
+        if(busy)await new Promise(resolve=>{const poll=setInterval(()=>{if(!busy){clearInterval(poll);resolve()}},100)})
+        if(!ready)await run(init)
+        if(!ready)return
+        return {models:me.models,model:model.value,chats,
+          setModel(value){if(!busy&&me.models.includes(value)){model.value=value;model.onchange()}},
+          choose(c){open();run(()=>choose(c))}
+        }
+      }});
     labels();
-    if(full||!location.pathname.startsWith(base+'phi/')&&location.pathname!==base&&location.pathname!==base+'index.html')open();
+    if(full||!document.querySelector('script[data-quick]')&&!location.pathname.startsWith(base+'phi/')&&location.pathname!==base&&location.pathname!==base+'index.html')open();
   }
 })();
