@@ -46,8 +46,6 @@ async function update(change){
  catch{get('note').textContent='ارتباط با حساب برقرار نشد. دوباره تلاش کنید.'}
 }
 if(lab){
- get('enter').hidden=true
- get('enter').style.display='none'
  get('logout').hidden=false
  get('logout').onclick=async()=>{await fetch('../auth/logout',{method:'POST',headers:{'X-Omega-Lab':'1'}});location.replace('../')}
  if(get('claim'))get('claim').onclick=()=>update({claim:true})

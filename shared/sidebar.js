@@ -2,6 +2,19 @@
 (() => {
   const root = new URL('../',document.currentScript.src)
   const lab = root.pathname === '/lab/phase03/'
+  const prefix='omega.settings.v1.'
+  function get(key,fallback){
+    try{return localStorage.getItem(prefix+key)||fallback}catch{return fallback}
+  }
+  const networks=[["728126428","TRON Mainnet"],["7686600","Tokenomist Mainnet"],["7686601","Tokenomist Testnet"],["56","BNB Smart Chain"],["137","Polygon"],["1","Ethereum"],["42161","Arbitrum One"],["10","Optimism"],["43114","Avalanche C-Chain"],["solana","Solana"],["ton","TON"],["aptos","Aptos"]]
+  const evm=networks.filter(([id])=>/^\d+$/.test(id))
+  const rpc=id=>'https://rpcnode.omegadn.ir/main/'+(/^\d+$/.test(id)?'evm/':'native/')+id
+  const font=document.createElement('style')
+  font.textContent=`@font-face{font-family:Comfortaa;src:url("${root}assets/Comfortaa.ttf") format("truetype");font-weight:300 700;font-display:swap}
+  .omega-id,body .mark.omega-id{font-family:Comfortaa,sans-serif;color:inherit;direction:ltr;unicode-bidi:isolate}
+  [data-operations]{display:grid;gap:10px;max-inline-size:580px;margin:20px auto;text-align:start}
+  [data-operations] :is(button,input,select,output){font:inherit;padding:8px;min-inline-size:0;overflow-wrap:anywhere;white-space:pre-wrap;max-block-size:320px;overflow:auto}`
+  document.head.append(font)
   const host = document.createElement('omega-controls')
   document.body.append(host)
   const ui = host.attachShadow({mode:'open'})
@@ -17,20 +30,21 @@ button:hover,a:hover,summary:hover,details[open] summary{color:var(--accent);bac
 #toggle{inset-inline-start:8px;inset-block-end:12px;z-index:2147483100;font-size:20px}
 dialog{inset:0;inset-inline-end:auto;margin:0;border:0;inline-size:min(348px,96vw);max-inline-size:100vw;block-size:100dvh;max-block-size:100dvh;padding:12px;overscroll-behavior:contain}
 dialog::backdrop{background:#071a3559}
-header,footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{display:flex;align-items:center;justify-content:space-between;gap:6px}
 header{position:sticky;inset-block-start:-12px;background:var(--bg);padding-block:8px;z-index:1}
-footer{margin-block-start:14px;font-size:13px}
 summary{display:grid;grid-template-columns:26px 44px minmax(0,1fr) 14px;gap:12px;align-items:center;padding:8px 5px;border-radius:10px;cursor:pointer;font-weight:500;overflow-wrap:anywhere}
 summary::-webkit-details-marker{display:none}
-summary bdi{font:600 15px Arial;color:var(--accent)}
+summary bdi{font:600 15px Comfortaa,sans-serif;color:inherit}
 summary:after{content:'';inline-size:7px;block-size:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
 details[open] summary:after{transform:rotate(225deg)}
 section{display:grid;gap:7px;padding:10px 7px 14px;overflow-wrap:anywhere}
 small{opacity:.8;font-size:12px}
 output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;text-align:start}
+article{max-inline-size:560px;margin:6vh auto;background:var(--bg);border-radius:18px;padding:22px}
+article h1{font-size:20px}
 </style>
 <dialog><header><a href="${root}">OMEGASHELL</a><button aria-label="Close">×</button></header>
-<main></main><footer><a href="https://omegashell.omegadn.ir/lab/"></a><a href="https://github.com/OmegaShell"></a></footer></dialog>`
+<main></main></dialog>`
   const dialog=ui.querySelector('dialog')
   const toggle=document.querySelector('.hamburger') || ui.appendChild(document.createElement('button'))
   if(toggle.parentNode===ui){toggle.id='toggle';toggle.textContent='☰';toggle.ariaLabel='OmegaShell'}
@@ -45,13 +59,11 @@ output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;tex
     ui.querySelectorAll('[data-language]').forEach(el=>el.value=OmegaLocale.get())
   }
   window.addEventListener('omega:locale',translate)
-  label(ui.querySelector('footer a'),'Lab|آزمایشگاه')
-  label(ui.querySelector('footer a:last-child'),'Documentation|مستندات')
   const products=[
     'ai AI AI Assistant|دستیار هوشمند','pi Π Infrastructure|زیرساخت','xi Ξ Explorer|اکسپلورر',
     'psi Ψ Analytics|تحلیل بلاکچین','theta Θ Wallet|کیف پول','tau Τ Tokenization|توکن‌سازی',
     'phi Φ Finance & Billing|امور مالی و اعتبار','iota Ι Identity Profile|هویت و پروفایل',
-    'mu Μ Messenger|پیام‌رسان','delta Δ Storage|ذخیره‌سازی']
+    'mu Μ Messenger|پیام‌رسان','delta Δ Storage|ذخیره‌سازی','lab L Laboratory|آزمایشگاه']
   for(const product of products){
     const [id,code,...title]=product.split(' ')
     const item=document.createElement('details')
@@ -77,7 +89,7 @@ output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;tex
     if(detail?.info?.rdns==='ir.omega.theta' && detail.provider?.isCidWallet)cid=detail.provider
   })
   window.dispatchEvent(new Event('eip6963:requestProvider'))
-  async function controls(id,box){
+  async function controls(id,box,detail=false){
     function add(tag,s){
       const el=document.createElement(tag)
       if(s)label(el,s)
@@ -93,6 +105,7 @@ output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;tex
       }
       return b
     }
+    if(!box.hasAttribute('data-operations'))return settings()
     function input(s){
       add('small',s)
       const el=add('input')
@@ -100,86 +113,11 @@ output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;tex
       el.ariaLabel=tr(s)
       return el
     }
-    if(id==='ai'){
-      const chat=window.OmegaChat
-      if(!chat)return pending('Chat|گفتگو')
-      action('New chat|گفتگوی جدید',async()=>{await chat.open();chat.clear();dialog.close()})
-      action('Resume conversation|ادامهٔ گفتگو',()=>{dialog.close();chat.open()})
-      if(chat.quick){
-        const state=await chat.quick()
-        if(!state)throw Error()
-        add('small','Model|مدل')
-        const models=add('select')
-        for(const m of state.models)models.add(new Option(m,m))
-        models.value=state.model
-        models.onchange=()=>state.setModel(models.value)
-        add('small','Recent chats|گفتگوهای اخیر')
-        for(const c of state.chats.filter(c=>!c.archived).slice(0,6)){
-          action('…|…',()=>{state.choose(c);dialog.close()}).textContent=c.title||'…'
-          box.lastChild.removeAttribute('data-label')
-        }
-      }else pending('Account history and model selection|تاریخچه حساب و انتخاب مدل')
-      pending('Memory and tool preferences|تنظیمات حافظه و ابزارها')
-    }else if(id==='iota'||id==='phi'){
-      if(id==='iota'){
-        add('small','Language|زبان')
-        const lang=add('select')
-        lang.dataset.language=''
-        for(const [v,t] of [['fa','فارسی'],['en','English'],['ar','العربية']])lang.add(new Option(t,v))
-        lang.value=OmegaLocale.get()
-        lang.onchange=()=>OmegaLocale.set(lang.value)
-        action('Light / dark theme|پوستهٔ روشن / تیره',()=>OmegaTheme.set(OmegaTheme.get()==='dark'?'light':'dark'))
-      }
-      if(id==='phi')pending('Subscriptions and invoices|اشتراک و صورتحساب')
-      if(!lab){
-        const link=add('a','Sign in to the integrated lab ↗|ورود به آزمایشگاه یکپارچه ↗')
-        link.href='https://omegashell.omegadn.ir/lab/phase03/'+(id==='phi'?'finance':'iota')+'/'
-        link.target='_blank';link.rel='noopener'
-        return
-      }
-      const account=async change=>{
-        const r=await fetch(root+'api/account',change?{method:'POST',headers:{'X-Omega-Lab':'1','Content-Type':'application/json'},body:JSON.stringify(change)}:{cache:'no-store'})
-        if(!r.ok)throw Error()
-        return r.json()
-      }
-      const data=await account()
-      if(id==='phi'){
-        const f=data.finance
-        for(const [k,s] of [['balance','Credit|اعتبار'],['usage','Usage|مصرف'],['held','Reserved|رزرو']]){
-          add('small',s);add('strong').textContent=f[k]
-        }
-        add('small','Trial · 1 unit per completed request|آزمایشی · هر درخواست موفق ۱ واحد')
-        if(!f.grant)action('Claim trial package|دریافت بسته آزمایشی',async()=>{
-          await account({claim:true})
-          box.replaceChildren()
-          await controls(id,box)
-        })
-        for(const [time,model,status,exported] of f.events.slice(0,6))
-          add('div').textContent=[new Date(time).toLocaleDateString(),model,status,exported?'OpenMeter':'…'].join(' · ')
-      }else{
-        add('strong').textContent=data.username
-        const name=input('Display name|نام نمایشی')
-        name.dir='auto';name.value=data.profile[0];name.maxLength=60
-        action('Save profile|ذخیرهٔ پروفایل',async()=>{
-          await account({name:name.value,lang:OmegaLocale.get(),wallet:data.profile[2]})
-          add('small','Saved|ذخیره شد')
-        })
-        add('small','Security · Sessions|امنیت · نشست‌ها')
-        for(const s of data.sessions){
-          const row=add('div')
-          row.textContent=s.device.slice(0,32)
-          if(s.current)add('small','This device|این دستگاه')
-          else{const revoke=action('End session|پایان نشست',async()=>{await account({revoke:s.ref});row.remove();revoke.remove()})}
-        }
-        action('Sign out|خروج',async()=>{
-          const r=await fetch(root+'auth/logout',{method:'POST',headers:{'X-Omega-Lab':'1'}})
-          if(r.ok)location.reload()
-        })
-      }
-    }else if(id==='theta'){
-      add('strong').textContent='CID Wallet · Ω.Θ'
+    if(id==='theta'){
+      add('strong').textContent='CID Wallet'
       const status=add('output')
       let provider,address,chain
+      window.addEventListener('omega:balance',()=>{status.textContent=''})
       function invalidate(){
         address=null
         label(status,'Reconnect to refresh|برای نوسازی دوباره متصل شوید')
@@ -198,7 +136,9 @@ output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;tex
         const balance=await provider.request({method:'eth_getBalance',params:[a,'latest']})
         address=a
         delete status.dataset.label
-        status.textContent='Chain '+BigInt(chain)+' · '+BigInt(balance)+' wei\n'+a
+        const amount=BigInt(balance)
+        const formatted=get('units','wei')==='wei'?amount+' wei':amount/10n**18n+'.'+String(amount%10n**18n).padStart(18,'0')
+        status.textContent='Chain '+BigInt(chain)+' · '+(get('mask','show')==='hide'?'••••':formatted)+'\n'+a
       })
       action('Receive · copy address|دریافت · کپی آدرس',async()=>{
         if(!address)throw Error()
@@ -214,7 +154,8 @@ output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;tex
     }else if(id==='pi'||id==='xi'){
       add('small','Network|شبکه')
       const network=add('select')
-      for(const [n,v] of [['Ethereum',1],['Polygon',137],['BNB Chain',56]])network.add(new Option(n,v))
+      for(const [v,n] of evm)network.add(new Option(n,v))
+      network.value=get('explorer','728126428')
       const url=()=> 'https://rpcnode.omegadn.ir/main/evm/'+network.value
       const endpoint=add('output')
       endpoint.textContent=url()
@@ -227,13 +168,13 @@ output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;tex
         const r=await fetch(url(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:block?'eth_getBlockByNumber':'eth_blockNumber',params:block?['0x'+BigInt(block.value).toString(16),false]:[]})})
         const {result:v}=await r.json()
         if(!v)throw Error()
-        result.textContent=block?v.hash:String(BigInt(v))
+        result.textContent=block?(get('format','hash')==='hash'?v.hash:JSON.stringify(v,null,2)):String(BigInt(v))
       })
       if(!block)pending('Node and API key management|مدیریت گره و کلید API')
     }else if(id==='psi'){
       const result=add('output')
       action('Latest TRON transfers|آخرین انتقال‌های ترون',async()=>{
-        const r=await fetch('https://omegashell.omegadn.ir/psi-api/v1/psi/transfers/latest?limit=12&include_zero_value=false')
+        const r=await fetch('https://omegashell.omegadn.ir/psi-api/v1/psi/transfers/latest?limit='+get('limit','12')+'&include_zero_value='+get('zero','false'))
         if(!r.ok)throw Error()
         result.textContent=JSON.stringify(await r.json(),null,2)
       })
@@ -244,11 +185,136 @@ output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;tex
         const r=await fetch('https://omegashell.omegadn.ir/psi-api/v1/psi/tron/usdt/tx/'+tx.value+'/kyt')
         if(!r.ok)throw Error()
         const report=await r.json()
-        result.textContent=JSON.stringify(report,null,2)
+        result.textContent=JSON.stringify(get('report','full')==='brief'?{risk_score:report.risk_score,risk_tier:report.risk_tier}:report,null,2)
       })
       pending('Alerts|هشدارها')
-    }else pending({tau:'Assets and tokens|مدیریت دارایی‌ها و توکن‌ها',mu:'Messages, contacts and notifications|پیام‌ها، مخاطبان و اعلان‌ها',delta:'Files, storage and sharing|فایل‌ها، فضا و اشتراک‌گذاری'}[id])
+    }
+    async function settings(){
+      function link(title,href){
+        const a=add('a',title)
+        a.href=new URL(href,root)
+        return a
+      }
+      function select(key,title,options,apply=()=>{}){
+        const caption=add('label',title)
+        const field=add('select')
+        field.id='pref-'+key
+        caption.htmlFor=field.id
+        for(const [value,name] of options){
+          const opt=new Option('',value)
+          label(opt,name.includes('|')?name:name+'|'+name)
+          field.add(opt)
+        }
+        field.value=get(key,options[0][0])
+        if(field.selectedIndex<0)field.selectedIndex=0
+        field.onchange=()=>{
+          try{localStorage.setItem(prefix+key,field.value)}
+          catch{add('small',failure);return}
+          apply(field.value)
+        }
+        return field
+      }
+      if(!detail && ['pi','psi','iota','theta','xi'].includes(id)){
+        link('Product settings ›|تنظیمات محصول ›','settings.html?product='+id)
+      }
+      if(detail){
+        add('small','Preferences are saved in this browser.|تنظیمات در این مرورگر ذخیره می‌شوند.')
+        const keys={pi:['network'],psi:['zero','limit','report'],xi:['explorer','format'],theta:['mask','units']}
+        if(keys[id])action('Restore product defaults|بازنشانی تنظیمات محصول',()=>{
+          for(const key of keys[id])localStorage.removeItem(prefix+key)
+          box.replaceChildren()
+          return controls(id,box,true)
+        })
+      }
+      if(id==='lab'){
+        link('Open Omega Lab ↗|ورود به آزمایشگاه امگا ↗','https://omegashell.omegadn.ir/lab/')
+        link('Phase 03 tools ↗|ابزارهای فاز سوم ↗','https://omegashell.omegadn.ir/lab/phase03/')
+      }else if(id==='ai'){
+        select('enter','Send shortcut|میان‌بر ارسال',[['enter','Enter'],['ctrl','Ctrl + Enter']])
+        if(lab && window.OmegaChat?.quick){
+          const state=await OmegaChat.quick()
+          if(!state)throw Error()
+          add('small','Model|مدل')
+          const models=add('select')
+          for(const m of state.models)models.add(new Option(m,m))
+          models.value=state.model
+          models.onchange=()=>state.setModel(models.value)
+        }else pending('Model selection on Pages|انتخاب مدل در پیش‌نمایش عمومی')
+        pending('Memory and tool preferences|تنظیمات حافظه و ابزارها')
+      }else if(id==='pi'){
+        const field=select('network','Default network|شبکهٔ پیش‌فرض',networks,update)
+        const endpoint=add('output')
+        function update(v){
+          endpoint.textContent=rpc(v)
+          if(window.location.pathname.startsWith(root.pathname+'pi/')){
+            const n=document.getElementById('network')
+            if(n&&n.value!==v){n.value=v;n.dispatchEvent(new Event('change'))}
+          }
+        }
+        endpoint.textContent=rpc(field.value)
+        if(detail){
+          add('small','Provider · eRPC|ارائه‌دهنده · eRPC')
+          add('output').textContent='https://rpcnode.omegadn.ir'
+        }
+        pending('Custom providers and API keys|ارائه‌دهنده سفارشی و کلید API')
+      }else if(id==='xi'){
+        add('small','Block data · Omega RPC|دادهٔ بلاک · Omega RPC')
+        select('explorer','Explorer network|شبکه اکسپلورر',evm,v=>{
+          const field=document.querySelector('[data-operations="xi"] select')
+          if(field){field.value=v;field.dispatchEvent(new Event('change'))}
+        })
+        select('format','Block display|نمایش بلاک',[['hash','Hash|هش'],['json','Full JSON|اطلاعات کامل JSON']])
+        pending('Other data providers|سایر منابع داده')
+      }else if(id==='psi'){
+        select('zero','Zero-value transfers|انتقال‌های بدون ارزش',[['false','Exclude|مستثنا'],['true','Include|مشمول']])
+        select('limit','Transfer limit|تعداد انتقال‌ها',[['12','12'],['6','6'],['24','24']])
+        select('report','Risk report|گزارش ریسک',[['full','Full|کامل'],['brief','Score and tier|امتیاز و سطح']])
+        pending('Side-by-side explorer results|نتایج در کنار اکسپلورر')
+      }else if(id==='theta'){
+        add('strong').textContent='CID Wallet'
+        select('units','Native asset display|نمایش دارایی بومی',[['wei','Wei'],['native','Native units (18 decimals)|واحد اصلی (۱۸ رقم اعشار)']],()=>window.dispatchEvent(new Event('omega:balance')))
+        select('mask','Balance visibility|نمایش موجودی',[['show','Visible|نمایان'],['hide','Hidden|پنهان']],()=>window.dispatchEvent(new Event('omega:balance')))
+        add('small','Networks, connections and security are managed in the CID Wallet extension.|مدیریت شبکه‌ها، اتصال‌ها و امنیت در افزونهٔ CID Wallet انجام می‌شود.')
+      }else if(id==='tau'){
+        pending('Token networks, standards and creation defaults|شبکه‌ها، استانداردها و پیش‌فرض‌های ایجاد توکن')
+      }else if(id==='mu'){
+        pending('Messenger privacy and notifications|حریم خصوصی و اعلان‌های پیام‌رسان')
+      }else if(id==='delta'){
+        link('Documentation ↗|مستندات ↗','https://github.com/OmegaShell/rpcnode.ir/tree/phase03/docs')
+        pending('Storage, files and sharing|تنظیمات فضا، فایل‌ها و اشتراک‌گذاری')
+      }else if(id==='phi'){
+        link('Financial account and credit|حساب مالی و اعتبار','finance/')
+        pending('Rate plan, payments and billing|تعرفه، پرداخت و صورتحساب')
+      }else if(id==='iota'){
+        add('small','Language|زبان')
+        const lang=add('select')
+        lang.dataset.language=''
+        for(const [v,t] of [['fa','فارسی'],['en','English'],['ar','العربية']])lang.add(new Option(t,v))
+        lang.value=OmegaLocale.get()
+        lang.onchange=()=>OmegaLocale.set(lang.value)
+        action('Light / dark theme|پوستهٔ روشن / تیره',()=>OmegaTheme.set(OmegaTheme.get()==='dark'?'light':'dark'))
+        link('Profile, security and sessions|پروفایل، امنیت و نشست‌ها','iota/')
+        if(!lab)pending('Sign in and out on Pages|ورود و خروج در پیش‌نمایش عمومی')
+        else action('Sign out|خروج',async()=>{
+          const r=await fetch(root+'auth/logout',{method:'POST',headers:{'X-Omega-Lab':'1'}})
+          if(r.ok)location.reload()
+        })
+      }
+
+    }
+  }
+  const slot=document.querySelector('[data-operations]')
+  if(slot)controls(slot.dataset.operations,slot)
+  if(document.body.hasAttribute('data-settings')){
+    const id=new URLSearchParams(location.search).get('product')
+    const item=ui.querySelectorAll('details').length&&Array.from(ui.querySelectorAll('details')).find(row=>row.id===id)||ui.getElementById('iota')
+    const article=document.createElement('article')
+    article.innerHTML='<a href="'+root+'"></a><h1></h1><section></section>'
+    label(article.querySelector('a'),'Dashboard|پیشخوان')
+    label(article.querySelector('h1'),item.querySelector('span').dataset.label)
+    ui.append(article)
+    controls(item.id,article.querySelector('section'),true).catch(()=>label(article.querySelector('section'),failure))
+    toggle.hidden=true
   }
   translate()
 })()
-

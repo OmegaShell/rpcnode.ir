@@ -1,60 +1,57 @@
-import chromium from '@sparticuz/chromium'
-import puppeteer from 'puppeteer-core'
-
-const b=await puppeteer.launch({executablePath:await chromium.executablePath(),args:chromium.args,headless:true})
-const lab=process.argv[2]==='lab'
-const root=lab?'https://omegashell.omegadn.ir/lab/phase03/':'https://omegashell.github.io/omega-phase03-preview/'
-const p=await b.newPage()
-p.setDefaultTimeout(12000)
-p.on('pageerror',e=>console.log('JS',e.message.slice(0,90)))
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+;(async()=>{
+const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
 try{
-await p.goto(root+'theta/',{waitUntil:'domcontentloaded'})
-if(lab&&await p.$('[name=username]')){
- const [user,pw]=[process.env.OMEGA_TEST_USER,process.env.OMEGA_TEST_PASSWORD]
- await p.type('[name=username]',user);await p.type('[name=password]',pw)
- await Promise.all([p.waitForNavigation({waitUntil:'domcontentloaded'}),p.click('button')])
- await p.goto(root+'theta/',{waitUntil:'domcontentloaded'})
-}
-await p.waitForSelector('omega-controls')
-await p.evaluate(()=>{window.ui=document.querySelector('omega-controls').shadowRoot;document.querySelector('.hamburger').click()})
-const panel=async id=>{
- await p.evaluate(id=>{const d=ui.getElementById(id);if(!d.open)d.querySelector('summary').click()},id)
- await p.waitForFunction(id=>ui.querySelector('#'+id+' section').childElementCount,{},id)
-}
+const p=await b.newPage()
+const root='https://omegashell.github.io/omega-phase03-preview/'
+p.on('pageerror',e=>console.log('ERR',e.message))
+await p.route('**/*',async r=>{
+ const url=r.request().url()
+ if(!url.startsWith(root))return r.abort()
+ return r.continue()
+})
+p.setDefaultTimeout(4000)
+await p.goto(root)
+await p.locator('.hamburger').click()
 for(const width of [320,375,390,430,1280]){
- await p.setViewport({width,height:844})
+ await p.setViewportSize({width,height:844})
  for(const lang of ['en','fa']){
- await panel('iota')
- await p.evaluate(lang=>{
- const s=ui.querySelector('[data-language]');s.value=lang;s.dispatchEvent(new Event('change'))
- ui.querySelector('#iota button').click()
+ const errors=await p.evaluate(async lang=>{
+ const ui=document.querySelector('omega-controls').shadowRoot,d=ui.querySelector('dialog')
+ const open=async id=>{const el=ui.getElementById(id);if(!el.open)el.querySelector('summary').click();await new Promise(r=>setTimeout(r,25));return el}
+ const io=await open('iota')
+ const l=io.querySelector('select');l.value=lang;l.onchange()
+ io.querySelector('button').click()
+ const rtl=lang==='fa', fail=[]
+ await document.fonts.ready
+ if(!io.open||!d.open||Math.abs(rtl?innerWidth-d.getBoundingClientRect().right:d.getBoundingClientRect().left)>1)fail.push('edge')
+ if(ui.querySelectorAll('details').length!==11||ui.querySelector('footer'))fail.push('rows')
+ for(const el of ui.querySelectorAll('details')){
+ await open(el.id)
+ const s=el.querySelector('summary'),[a,b,c]=[...s.children].map(e=>e.getBoundingClientRect())
+ if((rtl?a.left<b.right||b.left-c.right<11.9:a.right>b.left||c.left-b.right<11.9)||d.scrollWidth>d.clientWidth||!s.querySelector('img').naturalWidth||!el.querySelector('section').children.length||el.querySelector('input')||s.querySelector('bdi').dir!=='ltr'||getComputedStyle(s.querySelector('bdi')).color!==getComputedStyle(s.querySelector('span')).color)fail.push(el.id)
+ }
+ if(!document.fonts.check('600 15px Comfortaa','Ω.Π')||!ui.querySelector('#delta a')||ui.querySelectorAll('#lab a').length!==2)fail.push('font/links')
+ return fail
  },lang)
- const check=await p.evaluate(lang=>{
- const d=ui.querySelector('dialog'),r=d.getBoundingClientRect(),rtl=lang==='fa'
- const errors=[]
- if(!d.open||!ui.querySelector('#iota').open||document.documentElement.dir!==(rtl?'rtl':'ltr')||Math.abs(rtl?innerWidth-r.right:r.left)>1||d.scrollWidth>d.clientWidth)errors.push('direction/overflow')
- for(const s of ui.querySelectorAll('summary')){
- const [a,b,c]=Array.from(s.children,x=>x.getBoundingClientRect())
- if(s.scrollWidth>s.clientWidth||(rtl?a.left<b.right||b.left-c.right<11.9:a.right>b.left||c.left-b.right<11.9))errors.push(s.parentNode.id)
- }
- return errors
- },lang)
- if(check.length||p.url()!==root+'theta/')throw Error(width+lang+JSON.stringify(check))
- await p.evaluate(()=>{ui.querySelector('#iota').open=false;ui.querySelector('dialog').scrollTop=0})
- const shot=async id=>{
- if(width===390&&!lab)await p.screenshot({path:'./'+lang+'-'+id+'.png',clip:await p.evaluate(()=>{const {x,y,width,height}=ui.querySelector('dialog').getBoundingClientRect();return {x,y,width,height}})})
- }
- await shot('menu')
- for(const id of ['ai','pi','xi','psi','theta','tau','phi','iota','mu','delta']){
- await panel(id)
- if(lab&&['ai','phi','iota'].includes(id))await p.waitForFunction(id=>ui.querySelector('#'+id+(id==='ai'?' select':' strong')),{},id)
- if(await p.evaluate(()=>ui.querySelector('dialog').scrollWidth>ui.querySelector('dialog').clientWidth))throw Error(id+' overflow')
- if(['ai','theta','phi','iota'].includes(id)){
- await p.evaluate(id=>ui.querySelector('#'+id+' summary').scrollIntoView({block:'center'}),id)
- await shot(id)
- }
- }
- console.log('PASS',width,lang)
+ console.log(width,lang,errors);assert.deepEqual(errors,[])
  }
 }
+for(const [id,k,v] of [['pi','network','137'],['ai','enter','ctrl'],['theta','mask','hide'],['psi','zero','true'],['xi','format','json']]){
+ await p.locator('#'+id+' summary').click()
+ await p.locator('#pref-'+k).selectOption(v)
+ await p.reload();await p.locator('.hamburger').click()
+ await p.locator('#'+id+' summary').click()
+ assert.equal(await p.locator('#pref-'+k).inputValue(),v)
+ console.log('saved',id)
+}
+await p.goto(root+'pi/');assert.equal(await p.locator('#network').inputValue(),'137')
+await p.goto(root+'settings.html?product=psi');assert.equal(await p.locator('article #pref-zero').inputValue(),'true')
+await p.locator('article button').click();assert.equal(await p.locator('article #pref-zero').inputValue(),'false')
+for(const id of ['theta','psi','xi']){
+ await p.goto(root+id+'/');assert(await p.locator('[data-operations] input').count()>0)
+}
+console.log('PASS')
 }finally{await b.close()}
+})()

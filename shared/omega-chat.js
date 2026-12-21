@@ -11,6 +11,13 @@
   let statusKey='', statusVars={};
   const KEY = 'omega.chat.session.v1';
   const API = 'https://rpcnode.omegadn.ir/omega/chat';
+  function shortcut(e){
+    if(e.key!=='Enter'||e.isComposing)return
+    let ctrl=false
+    try{ctrl=localStorage.getItem('omega.settings.v1.enter')==='ctrl'}catch{}
+    if(ctrl&&!e.ctrlKey&&!e.metaKey){if(e.target.tagName==='INPUT')e.preventDefault();return}
+    if(!e.shiftKey){e.preventDefault();e.target.form.requestSubmit()}
+  }
   const modulePage = /^\/(phi|pi|tau|psi)(\/|$)/.test(location.pathname);
   const fresh = () => ({open:modulePage, history:[], draft:'', pending:null});
   function cleanSources(value) {
@@ -110,6 +117,7 @@
       clearTimeout(timer);state.pending=null;save();updateBusy(false);if(state.open)field.focus();
     }
   }
+  field.onkeydown=shortcut;
   shadow.querySelector('form').addEventListener('submit',e=>{e.preventDefault();submit(field.value);});
   window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue='';}});
   window.OmegaChat=Object.freeze({open,close,clear,submit});
@@ -289,7 +297,7 @@
     $('#search').oninput=$('#archive').onchange=draw;
     $('#retry').onclick=()=>submit(last);
     $('form').onsubmit=e=>{e.preventDefault();submit(field.value)};
-    field.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit(field.value)}};
+    field.onkeydown=shortcut;
     function patch(body){return run(async()=>{await api(path(),'PATCH',body);await refresh()})}
     for(const [id,k] of [['rename','title'],['category','category']]){
       $('#'+id).onclick=()=>{
