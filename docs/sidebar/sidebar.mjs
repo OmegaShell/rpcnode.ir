@@ -22,7 +22,7 @@ for(const width of [320,375,390,430,1280]){
  const open=async id=>{const el=ui.getElementById(id);if(!el.open)el.querySelector('summary').click();await new Promise(r=>setTimeout(r,25));return el}
  const io=await open('iota')
  const l=io.querySelector('select');l.value=lang;l.onchange()
- io.querySelector('button').click()
+ io.querySelector('button:not(.more)').click()
  const rtl=lang==='fa', fail=[]
  await document.fonts.ready
  if(!io.open||!d.open||Math.abs(d.getBoundingClientRect().left)>1||d.offsetWidth>=innerWidth/2||document.querySelector(".labline"))fail.push('edge')
@@ -37,6 +37,14 @@ for(const width of [320,375,390,430,1280]){
  return fail
  },lang)
  console.log(width,lang,errors);assert.deepEqual(errors,[])
+ for(const id of ['pi','xi','psi','theta','iota']){
+   await p.locator('#'+id+' summary').click()
+   await p.locator('#'+id+' .more').click()
+   const rect=await p.locator('.preferences').boundingBox()
+   assert(rect.width<width*.9 && rect.height<844*.8 && rect.x>0 && p.url()===root)
+   await p.keyboard.press('Escape');await p.locator('.preferences').waitFor({state:'detached'})
+   await p.locator('#'+id+'[open] .more').waitFor()
+ }
  }
 }
 for(const [id,k,v] of [['pi','network','137'],['ai','enter','ctrl'],['theta','mask','hide'],['psi','zero','true'],['xi','format','json']]){
@@ -48,8 +56,8 @@ for(const [id,k,v] of [['pi','network','137'],['ai','enter','ctrl'],['theta','ma
  console.log('saved',id)
 }
 await p.goto(root+'pi/');assert.equal(await p.locator('#network').inputValue(),'137')
-await p.goto(root+'settings.html?product=psi');assert.equal(await p.locator('article #pref-zero').inputValue(),'true')
-await p.locator('article button').click();assert.equal(await p.locator('article #pref-zero').inputValue(),'false')
+await p.goto(root+'settings.html?product=psi');assert.equal(await p.locator('.preferences #detail-zero').inputValue(),'true')
+await p.locator('.preferences section button').click();assert.equal(await p.locator('.preferences #detail-zero').inputValue(),'false')
 for(const id of ['theta','psi','xi']){
  await p.goto(root+id+'/');assert(await p.locator('[data-operations] input').count()>0)
 }

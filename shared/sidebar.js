@@ -40,8 +40,19 @@ details[open] summary:after{transform:rotate(225deg)}
 section{display:grid;gap:7px;padding:10px 7px 14px;overflow-wrap:anywhere}
 small{opacity:.8;font-size:12px}
 output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;text-align:start}
-article{max-inline-size:560px;margin:6vh auto;background:var(--bg);border-radius:18px;padding:22px}
-article h1{font-size:20px}
+dialog.covered{opacity:0}
+dialog.covered::backdrop{background:transparent}
+dialog.preferences{inset:0;margin:auto;inline-size:min(390px,86vw);block-size:fit-content;max-block-size:76dvh;padding:0;border-radius:18px;font:inherit}
+.preferences::backdrop{background:#09152455}
+.preferences header{inset-block-start:0;padding:12px 16px;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.preferences h1{flex:1;font:700 16px/1.4 Vazirmatn,Arial,sans-serif;margin:0}
+.preferences bdi{font:600 13px Comfortaa,sans-serif}
+.preferences section{padding:14px 18px 18px;font-size:13px;gap:8px}
+.preferences label{font-weight:600}
+.preferences select{width:100%;padding:9px}
+.preferences section button{order:1}
+.preferences output{font-size:12px;direction:ltr;overflow-wrap:anywhere}
+.preferences .soon{padding:8px}
 summary img{width:22px;height:22px}
 summary span{margin-inline-start:6px;line-height:1.35}
 header a{font:700 12px Arial;background:none;padding:4px}
@@ -227,7 +238,7 @@ details section :is(a,button,select),.soon{padding:6px;border-radius:7px}
       function select(key,title,options,apply=()=>{}){
         const caption=add('label',title)
         const field=add('select')
-        field.id='pref-'+key
+        field.id=(detail?'detail-':'pref-')+key
         caption.htmlFor=field.id
         for(const [value,name] of options){
           const opt=new Option('',value)
@@ -244,7 +255,7 @@ details section :is(a,button,select),.soon{padding:6px;border-radius:7px}
         return field
       }
       if(!detail && ['pi','psi','iota','theta','xi'].includes(id)){
-        link('Product settings ›|تنظیمات محصول ›','settings.html?product='+id)
+        action('Product settings ›|تنظیمات محصول ›',()=>showPreferences(id)).className='more'
       }
       if(detail){
         add('small','Preferences are saved in this browser.|تنظیمات در این مرورگر ذخیره می‌شوند.')
@@ -334,16 +345,43 @@ details section :is(a,button,select),.soon{padding:6px;border-radius:7px}
   }
   const slot=document.querySelector('[data-operations]')
   if(slot)controls(slot.dataset.operations,slot)
-  if(document.body.hasAttribute('data-settings')){
-    const id=new URLSearchParams(location.search).get('product')
-    const item=ui.querySelectorAll('details').length&&Array.from(ui.querySelectorAll('details')).find(row=>row.id===id)||ui.getElementById('iota')
-    const article=document.createElement('article')
-    article.innerHTML='<a href="'+root+'"></a><h1></h1><section></section>'
-    label(article.querySelector('a'),'Dashboard|پیشخوان')
-    label(article.querySelector('h1'),item.querySelector('span').dataset.label)
-    ui.append(article)
-    controls(item.id,article.querySelector('section'),true).catch(()=>label(article.querySelector('section'),failure))
-    toggle.hidden=true
+  function showPreferences(id){
+    const item=ui.getElementById(id)
+    if(!item || item.tagName!=='DETAILS')return
+    const modal=document.createElement('dialog')
+    modal.className='preferences'
+    modal.setAttribute('aria-labelledby','product-heading')
+    modal.innerHTML='<header><h1 id="product-heading"></h1><button autofocus aria-label="Close">×</button></header><section></section>'
+    const heading=modal.querySelector('h1')
+    heading.before(item.querySelector('img').cloneNode(),item.querySelector('bdi').cloneNode(true))
+    label(heading,item.querySelector('span').dataset.label)
+    const box=modal.querySelector('section')
+    ui.append(modal)
+    controls(id,box,true).catch(()=>label(box,failure))
+    modal.querySelector('button').onclick=()=>modal.close()
+    modal.onclick=e=>{
+      const r=modal.getBoundingClientRect()
+      if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()
+    }
+    modal.onclose=()=>{
+      modal.remove()
+      dialog.classList.remove('covered')
+      if(dialog.open){
+        const section=item.querySelector('section')
+        section.replaceChildren()
+        controls(id,section).catch(()=>label(section,failure))
+        section.querySelector('.more')?.focus({preventScroll:true})
+      }
+    }
+    modal.showModal()
+    if(dialog.open)dialog.classList.add('covered')
+  }
+  const requested=new URLSearchParams(location.search).get('settings')
+  if(requested && ['pi','xi','psi','theta','iota'].includes(requested)){
+    const url=new URL(location.href)
+    url.searchParams.delete('settings')
+    history.replaceState(history.state,'',url)
+    showPreferences(requested)
   }
   translate()
 })()

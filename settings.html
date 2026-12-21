@@ -1,10 +1,7 @@
-<!doctype html>
-<html lang="fa" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OmegaShell · Settings</title>
-<script src="assets/theme.js"></script>
-<style>body{background:#eef2f7}html[data-theme=dark] body{background:#091120}</style>
-<script defer src="shared/omega-locale.js"></script>
-<script defer src="shared/apply-settings.js"></script>
-<script defer src="shared/sidebar.js"></script>
-</head><body data-settings></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>OmegaShell</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+const destination=new URL('./',location.href)
+destination.searchParams.set('settings',new URLSearchParams(location.search).get('product')||'iota')
+location.replace(destination)
+</script></head><body><a href="./">OmegaShell</a></body></html>
