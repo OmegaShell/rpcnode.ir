@@ -1,7 +1,7 @@
-import {chromium} from 'playwright'
+import {chromium,webkit} from 'playwright'
 import assert from 'node:assert/strict'
 ;(async()=>{
-const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
+const b=process.env.WEBKIT?await webkit.launch():await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
 try{
 const p=await b.newPage()
 const root='https://omegashell.github.io/omega-phase03-preview/'
@@ -30,6 +30,7 @@ for(const width of [320,375,390,430,530,531,1280]){
  for(const el of ui.querySelectorAll('details')){
  await open(el.id)
  const s=el.querySelector('summary'),[a,b,c]=[...s.children].map(e=>e.getBoundingClientRect())
+ if(getComputedStyle(s).fontWeight!=='450'||!document.fonts.check('450 13px OmegaMenu')||getComputedStyle(s.lastElementChild).whiteSpace!=='nowrap')fail.push('type-'+el.id)
  if((rtl?a.left<b.right:a.right>b.left)||(rtl?b.left-c.right:c.left-b.right)<11.9||Math.abs(b.top+b.bottom-c.top-c.bottom)>1||Math.abs(a.top+a.bottom-c.top-c.bottom)>1||s.lastElementChild.scrollWidth>s.lastElementChild.clientWidth||s.querySelector('bdi').scrollWidth>s.querySelector('bdi').clientWidth||d.scrollWidth>d.clientWidth||!s.querySelector('img').naturalWidth||!el.querySelector('section').children.length||el.querySelector('input')||s.querySelector('bdi').dir!=='ltr'||getComputedStyle(s.querySelector('bdi')).color!==getComputedStyle(s.querySelector('span')).color)fail.push(el.id)
  }
  if(parseFloat(getComputedStyle(ui.querySelector('#delta section a')).fontSize)>=parseFloat(getComputedStyle(ui.querySelector('#delta summary')).fontSize))fail.push('levels')

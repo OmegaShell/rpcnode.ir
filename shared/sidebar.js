@@ -10,7 +10,8 @@
   const evm=networks.filter(([id])=>/^\d+$/.test(id))
   const rpc=id=>'https://rpcnode.omegadn.ir/main/'+(/^\d+$/.test(id)?'evm/':'native/')+id
   const font=document.createElement('style')
-  font.textContent=`@font-face{font-family:Comfortaa;src:url("${root}assets/Comfortaa.ttf") format("truetype");font-weight:300 700;font-display:swap}
+  font.textContent=`@font-face{font-family:OmegaMenu;src:url("${root}assets/Vazirmatn.ttf") format("truetype");font-weight:100 900;font-display:swap}
+  @font-face{font-family:Comfortaa;src:url("${root}assets/Comfortaa.ttf") format("truetype");font-weight:300 700;font-display:swap}
   .omega-id,body .mark.omega-id{font-family:Comfortaa,sans-serif;color:inherit;direction:ltr;unicode-bidi:isolate}
   [data-operations]{display:grid;gap:10px;max-inline-size:580px;margin:20px auto;text-align:start}
   [data-operations] :is(button,input,select,output){font:inherit;padding:8px;min-inline-size:0;overflow-wrap:anywhere;white-space:pre-wrap;max-block-size:320px;overflow:auto}`
@@ -20,7 +21,7 @@
   const ui = host.attachShadow({mode:'open'})
   ui.innerHTML = `
 <style>
-:host{font:14px/1.6 Vazirmatn,Arial,sans-serif;color:#18253b;--bg:white;--soft:#f1f5fa;--accent:#1255ac}
+:host{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-synthesis:none;font:14px/1.6 OmegaMenu,Arial,sans-serif;color:#18253b;--bg:white;--soft:#f1f5fa;--accent:#1255ac}
 :host-context([data-theme=dark]){color:#f3f6fc;--bg:#111928;--soft:#1e2b40;--accent:#90caff}
 *{box-sizing:border-box;min-inline-size:0}
 button,input,select,a{color:inherit;background:var(--soft);font:inherit;border:none;border-radius:9px;padding:6px 9px;max-inline-size:100%;overflow-wrap:anywhere;text-decoration:none}
@@ -32,7 +33,8 @@ dialog{inset:0 auto 0 0;margin:0;border:0;inline-size:min(264px,48vw);max-inline
 dialog::backdrop{background:#071a3559}
 header{display:flex;align-items:center;justify-content:space-between;gap:6px}
 header{position:sticky;inset-block-start:-8px;background:var(--bg);padding-block:8px;z-index:1}
-summary{display:grid;grid-template-columns:22px 34px minmax(0,1fr) 10px;gap:6px;align-items:center;padding:8px 5px;border-radius:10px;cursor:pointer;font-weight:650;overflow-wrap:anywhere}
+summary{display:grid;grid-template-rows:auto;grid-auto-flow:column;white-space:nowrap;grid-template-columns:22px 34px minmax(0,1fr) 10px;gap:6px;align-items:center;padding:8px 5px;border-radius:10px;cursor:pointer;font-weight:450;overflow-wrap:anywhere}
+summary>*{grid-row:1}
 summary::-webkit-details-marker{display:none}
 summary bdi{justify-self:start;font:600 13px Comfortaa,sans-serif;color:inherit}
 summary:after{content:'';inline-size:7px;block-size:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
@@ -45,7 +47,7 @@ dialog.covered::backdrop{background:transparent}
 dialog.preferences{inset:0;margin:auto;inline-size:min(390px,86vw);block-size:fit-content;max-block-size:76dvh;padding:0;border-radius:18px;font:inherit}
 .preferences::backdrop{background:#09152455}
 .preferences header{inset-block-start:0;padding:12px 16px;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent)}
-.preferences h1{flex:1;font:700 16px/1.4 Vazirmatn,Arial,sans-serif;margin:0}
+.preferences h1{flex:1;font:700 16px/1.4 OmegaMenu,Arial,sans-serif;margin:0}
 .preferences bdi{font:600 13px Comfortaa,sans-serif}
 .preferences section{padding:14px 18px 18px;font-size:13px;gap:8px}
 .preferences label{font-weight:600}
@@ -69,12 +71,12 @@ details section :is(a,button,select),.soon{padding:6px;border-radius:7px}
  dialog{padding-inline:6px}
  header a{font-size:11px}
  dialog{padding-inline:clamp(4px,1.2vw,6px)}
- summary{--logo:clamp(15px,4.4vw,21px);grid-template-columns:var(--logo) clamp(21px,6.2vw,31px) minmax(0,1fr) 7px;column-gap:3px;padding:5px 1px;min-block-size:43px;font-size:clamp(10.5px,3.25vw,14px);font-weight:600}
+ summary{--logo:clamp(15px,4.4vw,21px);grid-template-columns:var(--logo) clamp(21px,6.2vw,31px) minmax(0,1fr) 7px;column-gap:3px;padding:5px 1px;min-block-size:43px;font-size:clamp(10.5px,3.25vw,14px);font-weight:450}
  summary img{width:var(--logo);height:var(--logo)}
  summary bdi{font-size:clamp(9px,2.6vw,12px);line-height:1.2}
  summary span{margin-inline-start:9px}
  dialog:lang(en) summary span{letter-spacing:-.025em}
- dialog:lang(en) #phi summary span{font-weight:500}
+
  summary:after{width:5px;height:5px}
  details section{font-size:clamp(10px,2.9vw,12px);margin-inline-start:9px}
 }
