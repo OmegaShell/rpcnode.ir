@@ -138,3 +138,12 @@ body>header{--control:38px;--icon:22px}
  .drawer .product-menu .product-menu-item{font-size:min(10px,2.55vw);gap:0.7vw}
  .drawer .product-menu-item img{width:min(19px,5vw);height:min(19px,5vw)}
 }
+
+/* Keep the menu trigger at the physical left edge in either locale. */
+body>header{--control:32px;--icon:17px}
+body>header .actions{order:-1;flex-direction:row-reverse}
+body>header .actions>.btn.square{width:var(--control);height:var(--control);border-color:transparent;background:transparent;box-shadow:none}
+body>header .actions>.btn.square:hover{background:color-mix(in srgb,currentColor 7%,transparent)}
+@media(max-width:600px){body>header{--control:30px;--icon:16px}}
+
+.dashboard .hero .prompt{margin-block-start:9px}

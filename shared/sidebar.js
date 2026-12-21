@@ -27,14 +27,14 @@ button,input,select,a{color:inherit;background:var(--soft);font:inherit;border:n
 button,a{cursor:pointer}
 button:hover,a:hover,summary:hover,details[open] summary{color:var(--accent);background:var(--soft)}
 #toggle,dialog{background:var(--bg);color:inherit;position:fixed;box-shadow:0 6px 32px #0003}
-#toggle{inset-inline-start:8px;inset-block-end:12px;z-index:2147483100;font-size:20px}
-dialog{inset:0;inset-inline-end:auto;margin:0;border:0;inline-size:min(348px,96vw);max-inline-size:100vw;block-size:100dvh;max-block-size:100dvh;padding:12px;overscroll-behavior:contain}
+#toggle{left:8px;inset-block-end:12px;z-index:2147483100;font-size:20px}
+dialog{inset:0 auto 0 0;margin:0;border:0;inline-size:min(264px,48vw);max-inline-size:100vw;block-size:100dvh;max-block-size:100dvh;padding:8px;overscroll-behavior:contain}
 dialog::backdrop{background:#071a3559}
 header{display:flex;align-items:center;justify-content:space-between;gap:6px}
-header{position:sticky;inset-block-start:-12px;background:var(--bg);padding-block:8px;z-index:1}
-summary{display:grid;grid-template-columns:26px 44px minmax(0,1fr) 14px;gap:12px;align-items:center;padding:8px 5px;border-radius:10px;cursor:pointer;font-weight:500;overflow-wrap:anywhere}
+header{position:sticky;inset-block-start:-8px;background:var(--bg);padding-block:8px;z-index:1}
+summary{display:grid;grid-template-columns:22px 34px minmax(0,1fr) 10px;gap:6px;align-items:center;padding:8px 5px;border-radius:10px;cursor:pointer;font-weight:650;overflow-wrap:anywhere}
 summary::-webkit-details-marker{display:none}
-summary bdi{font:600 15px Comfortaa,sans-serif;color:inherit}
+summary bdi{justify-self:start;font:600 13px Comfortaa,sans-serif;color:inherit}
 summary:after{content:'';inline-size:7px;block-size:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
 details[open] summary:after{transform:rotate(225deg)}
 section{display:grid;gap:7px;padding:10px 7px 14px;overflow-wrap:anywhere}
@@ -42,6 +42,28 @@ small{opacity:.8;font-size:12px}
 output{white-space:pre-wrap;max-block-size:180px;overflow:auto;direction:ltr;text-align:start}
 article{max-inline-size:560px;margin:6vh auto;background:var(--bg);border-radius:18px;padding:22px}
 article h1{font-size:20px}
+summary img{width:22px;height:22px}
+summary span{margin-inline-start:6px;line-height:1.35}
+header a{font:700 12px Arial;background:none;padding:4px}
+header button{font-size:17px;line-height:1.1}
+details[open] summary{color:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 10%,transparent)}
+details section{font-size:12px;line-height:1.5;margin:3px 0 7px;margin-inline-start:15px;border-inline-start:1px solid color-mix(in srgb,currentColor 20%,transparent);padding:5px 2px;padding-inline-start:10px;gap:5px}
+details section>*{position:relative;text-align:start}
+details section>:is(a,button,label,.soon,small)::before{content:'';position:absolute;inset-inline-start:-11px;top:50%;width:8px;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+details section small{font-size:inherit}
+details section :is(a,button,select),.soon{padding:6px;border-radius:7px}
+.soon{display:flex;align-items:center;flex-wrap:wrap;gap:4px;background:var(--soft);color:color-mix(in srgb,currentColor 74%,var(--bg));font-size:.94em}
+.soon small{font-size:10px;opacity:1;border:1px solid currentColor;border-radius:6px;padding:0 4px;white-space:nowrap}
+@media(max-width:530px){
+ dialog{padding-inline:6px}
+ header a{font-size:11px}
+ summary{grid-template-columns:20px minmax(0,1fr) 9px;column-gap:5px;row-gap:1px;padding:5px 3px;min-block-size:43px;font-size:13px}
+ summary img{grid-row:1/3;width:20px;height:20px}
+ summary bdi{inline-size:max-content;grid-column:2;grid-row:1;font-size:11px;line-height:1.1;opacity:.8}
+ summary span{grid-column:2;grid-row:2;margin:0}
+ summary:after{grid-column:3;grid-row:1/3;width:5px;height:5px}
+ details section{font-size:11.5px;margin-inline-start:12px}
+}
 </style>
 <dialog><header><a href="${root}">OMEGASHELL</a><button aria-label="Close">×</button></header>
 <main></main></dialog>`
@@ -96,7 +118,14 @@ article h1{font-size:20px}
       box.append(el)
       return el
     }
-    const pending=s=>add('small','Unavailable · '+s.split('|')[0]+'|آماده نیست · '+s.split('|')[1])
+    function pending(s){
+      const row=add('div')
+      row.className='soon'
+      const title=document.createElement('span'), badge=document.createElement('small')
+      label(title,s)
+      label(badge,'Coming soon|به‌زودی')
+      row.append(title,badge)
+    }
     function action(s,fn){
       const b=add('button',s)
       b.onclick=async()=>{
@@ -227,8 +256,8 @@ article h1{font-size:20px}
         })
       }
       if(id==='lab'){
-        link('Open Omega Lab ↗|ورود به آزمایشگاه امگا ↗','https://omegashell.omegadn.ir/lab/')
-        link('Phase 03 tools ↗|ابزارهای فاز سوم ↗','https://omegashell.omegadn.ir/lab/phase03/')
+        link('Open Omega Lab|ورود به آزمایشگاه امگا','https://omegashell.omegadn.ir/lab/')
+        link('Phase 03 tools|ابزارهای فاز سوم','https://omegashell.omegadn.ir/lab/phase03/')
       }else if(id==='ai'){
         select('enter','Send shortcut|میان‌بر ارسال',[['enter','Enter'],['ctrl','Ctrl + Enter']])
         if(lab && window.OmegaChat?.quick){
@@ -280,7 +309,7 @@ article h1{font-size:20px}
       }else if(id==='mu'){
         pending('Messenger privacy and notifications|حریم خصوصی و اعلان‌های پیام‌رسان')
       }else if(id==='delta'){
-        link('Documentation ↗|مستندات ↗','https://github.com/OmegaShell/rpcnode.ir/tree/phase03/docs')
+        link('Documentation|مستندات','https://github.com/OmegaShell/rpcnode.ir/tree/phase03/docs')
         pending('Storage, files and sharing|تنظیمات فضا، فایل‌ها و اشتراک‌گذاری')
       }else if(id==='phi'){
         link('Financial account and credit|حساب مالی و اعتبار','finance/')
