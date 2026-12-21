@@ -47,4 +47,4 @@ GitHub is the source of truth. Publish a commit first; deploy only a fresh check
 
 This static release requires no build or installation. See [release metadata](release.json). Existing Pi, Psi, Tau and Phi implementations and API endpoints are preserved; five additional pages present honest development status. GitHub Pages previews may not have API CORS permission.
 
-OmegaPsi navigation uses the existing live analytics gateway at https://omegashell.omegadn.ir/psi/; the legacy /psi/ path redirects there. The upstream service and its deployment remain unchanged.
+OmegaXi opens the hosted Explorer. OmegaPsi links to psi/ for analytics and API verification. See docs/phase03-handoff.md.

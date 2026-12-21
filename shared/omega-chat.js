@@ -117,20 +117,21 @@
   if(mainPrompt) mainPrompt.addEventListener('submit',e=>{e.preventDefault();const el=mainPrompt.querySelector('input');if(el?.value.trim()&&!busy){const message=el.value;el.value='';submit(message);}});
 
   function customerChat(){
+    const base=location.pathname.startsWith('/lab/phase03/')?'/lab/phase03/':'/';
     const full=document.documentElement.hasAttribute('data-full-chat');
     const host=document.createElement('omega-agent-chat');
     document.body.append(host);
     const ui=host.attachShadow({mode:'open'});
     ui.innerHTML=`
-    <link rel="stylesheet" href="/shared/customer.css">
+    <link rel="stylesheet" href="${base}shared/customer.css">
     <button id="launch" hidden>Ω</button>
     <section hidden>
       <header>
-        <img src="/assets/omega-ai.svg" width="30" alt=""><strong>Omega AI</strong>
+        <img src="${base}assets/omega-ai.svg" width="30" alt=""><strong>Omega AI</strong>
         <button id="new" data-t="New chat|جدید"></button>
         <button id="theme" aria-label="Theme">◐</button>
         <button id="language"></button>
-        <a href="${full?'/':'/ai.html'}" data-t="${full?'Dashboard|پیشخوان':'Expand|تمام صفحه'}"></a>
+        <a href="${full?base:base+'ai.html'}" data-t="${full?'Dashboard|پیشخوان':'Expand|تمام صفحه'}"></a>
         <button id="close" aria-label="Close">×</button>
       </header>
       <aside>
@@ -194,7 +195,7 @@
       }finally{busy=false;controller=null;controls();}
     }
     async function api(path,method='GET',body,stream=false){
-      const res=await fetch('/api/'+path,{method,cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:controller?.signal});
+      const res=await fetch(base+'api/'+path,{method,cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:controller?.signal});
       if(!res.ok)throw Object.assign(Error(),{status:res.status});
       if(stream)return res.body.pipeThrough(new TextDecoderStream()).getReader();
       if(method==='DELETE'||res.status===204)return;
@@ -303,6 +304,6 @@
     });
     window.OmegaChat=Object.freeze({open,close,submit,clear:()=>$('#new').click()});
     labels();
-    if(full||location.pathname!=='/'&&location.pathname!=='/index.html')open();
+    if(full||location.pathname!==base&&location.pathname!==base+'index.html')open();
   }
 })();

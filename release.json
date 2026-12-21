@@ -17,15 +17,16 @@
       "name": "OmegaXi",
       "stage": "Application",
       "level": 3,
-      "page": "status preview"
+      "page": "Explorer",
+      "url": "https://omegashell.omegadn.ir/psi/"
     },
     {
       "id": "psi",
       "name": "OmegaPsi",
       "stage": "Plugin",
       "level": 5,
-      "page": "existing live gateway",
-      "url": "https://omegashell.omegadn.ir/psi/"
+      "page": "Analytics",
+      "url": "psi/"
     },
     {
       "id": "theta",

@@ -28,3 +28,9 @@ rpcnode.ir درخواست گفتگو را به Gateway می‌فرستد. Gatewa
 با دو حساب، تغییر صفحه و بازخوانی را بررسی کنید. قطع نمایش پاسخ توقف محاسبه را تضمین نمی‌کند. قبل از انتشار، تغییر حساب در همان مرورگر، پایان نشست و خطاهای شبکه را با پراکسی واقعی آزمایش کنید.
 
 این نسخه برای عرضهٔ عمومی آماده نیست. Basic فقط روی loopback مجاز است. ابزارها باید بسته بمانند تا جداسازی در سطح سیستم‌عامل و مجوز اجرای ابزارها بررسی شود. آزمون زندهٔ سه سرویس خارجی و تأیید محیط staging باقی مانده است.
+
+## Phase 03 demo update
+
+Xi opens the existing hosted /psi/ Explorer. The local psi/ page describes analytics. Xi may read the independent Psi HTTP API without importing its UI. A read-only check of /psi-api/v1/psi returned stats, latest TRON USDT transfers, block 89058178 and a KYT report with risk_score, risk_tier, indicators and coverage. Address profiling, graph and path are unconfirmed. No upstream changes.
+
+Publish the static phase03 snapshot to OmegaShell/omega-phase03-preview only. The existing main Pages site stays separate. Integrated chat runs under /lab/phase03/ with its own web credentials.
