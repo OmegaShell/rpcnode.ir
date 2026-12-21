@@ -34,3 +34,7 @@ rpcnode.ir درخواست گفتگو را به Gateway می‌فرستد. Gatewa
 Xi opens the existing hosted /psi/ Explorer. The local psi/ page describes analytics. Xi may read the independent Psi HTTP API without importing its UI. A read-only check of /psi-api/v1/psi returned stats, latest TRON USDT transfers, block 89058178 and a KYT report with risk_score, risk_tier, indicators and coverage. Address profiling, graph and path are unconfirmed. No upstream changes.
 
 Publish the static phase03 snapshot to OmegaShell/omega-phase03-preview only. The existing main Pages site stays separate. Integrated chat runs under /lab/phase03/ with its own web credentials.
+
+[Static preview](https://omegashell.github.io/omega-phase03-preview/) · [Private demo](https://omegashell.omegadn.ir/lab/phase03/)
+
+Chromium at 390 × 844 CSS pixels, DPR 2 on Pages: [Dashboard](mobile/dashboard.png), [Drawer](mobile/sidebar.png), [Psi](mobile/psi.png). Drawer content stayed within its width at 320, 360, 390, 430 and 1280 px. HTTPS browser test under /lab/phase03/ai.html recovered the same answer and usage after reload. Use only synthetic prompts on the shared demo account.
