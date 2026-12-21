@@ -54,7 +54,7 @@ dialog.preferences{inset:0;margin:auto;inline-size:min(390px,86vw);block-size:fi
 .preferences output{font-size:12px;direction:ltr;overflow-wrap:anywhere}
 .preferences .soon{padding:8px}
 summary img{width:22px;height:22px}
-summary span{margin-inline-start:6px;line-height:1.35}
+summary span{white-space:nowrap;margin-inline-start:6px;line-height:1.35}
 header a{font:700 12px Arial;background:none;padding:4px}
 header button{font-size:17px;line-height:1.1}
 details[open] summary{color:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 10%,transparent)}
@@ -68,12 +68,15 @@ details section :is(a,button,select),.soon{padding:6px;border-radius:7px}
 @media(max-width:530px){
  dialog{padding-inline:6px}
  header a{font-size:11px}
- summary{grid-template-columns:20px minmax(0,1fr) 9px;column-gap:5px;row-gap:1px;padding:5px 3px;min-block-size:43px;font-size:13px}
- summary img{grid-row:1/3;width:20px;height:20px}
- summary bdi{inline-size:max-content;grid-column:2;grid-row:1;font-size:11px;line-height:1.1;opacity:.8}
- summary span{grid-column:2;grid-row:2;margin:0}
- summary:after{grid-column:3;grid-row:1/3;width:5px;height:5px}
- details section{font-size:11.5px;margin-inline-start:12px}
+ dialog{padding-inline:clamp(4px,1.2vw,6px)}
+ summary{--logo:clamp(15px,4.4vw,21px);grid-template-columns:var(--logo) clamp(21px,6.2vw,31px) minmax(0,1fr) 7px;column-gap:3px;padding:5px 1px;min-block-size:43px;font-size:clamp(10.5px,3.25vw,14px);font-weight:600}
+ summary img{width:var(--logo);height:var(--logo)}
+ summary bdi{font-size:clamp(9px,2.6vw,12px);line-height:1.2}
+ summary span{margin-inline-start:9px}
+ dialog:lang(en) summary span{letter-spacing:-.025em}
+ dialog:lang(en) #phi summary span{font-weight:500}
+ summary:after{width:5px;height:5px}
+ details section{font-size:clamp(10px,2.9vw,12px);margin-inline-start:9px}
 }
 </style>
 <dialog><header><a href="${root}">OMEGASHELL</a><button aria-label="Close">×</button></header>

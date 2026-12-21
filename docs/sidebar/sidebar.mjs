@@ -14,7 +14,7 @@ await p.route('**/*',async r=>{
 p.setDefaultTimeout(4000)
 await p.goto(root)
 await p.locator('.hamburger').click()
-for(const width of [320,375,390,430,1280]){
+for(const width of [320,375,390,430,530,531,1280]){
  await p.setViewportSize({width,height:844})
  for(const lang of ['en','fa']){
  const errors=await p.evaluate(async lang=>{
@@ -30,7 +30,7 @@ for(const width of [320,375,390,430,1280]){
  for(const el of ui.querySelectorAll('details')){
  await open(el.id)
  const s=el.querySelector('summary'),[a,b,c]=[...s.children].map(e=>e.getBoundingClientRect())
- if((rtl?a.left<b.right:a.right>b.left)||(innerWidth<=530?b.bottom>c.top+0.1:(rtl?b.left-c.right:c.left-b.right)<11.9)||d.scrollWidth>d.clientWidth||!s.querySelector('img').naturalWidth||!el.querySelector('section').children.length||el.querySelector('input')||s.querySelector('bdi').dir!=='ltr'||getComputedStyle(s.querySelector('bdi')).color!==getComputedStyle(s.querySelector('span')).color)fail.push(el.id)
+ if((rtl?a.left<b.right:a.right>b.left)||(rtl?b.left-c.right:c.left-b.right)<11.9||Math.abs(b.top+b.bottom-c.top-c.bottom)>1||Math.abs(a.top+a.bottom-c.top-c.bottom)>1||s.lastElementChild.scrollWidth>s.lastElementChild.clientWidth||s.querySelector('bdi').scrollWidth>s.querySelector('bdi').clientWidth||d.scrollWidth>d.clientWidth||!s.querySelector('img').naturalWidth||!el.querySelector('section').children.length||el.querySelector('input')||s.querySelector('bdi').dir!=='ltr'||getComputedStyle(s.querySelector('bdi')).color!==getComputedStyle(s.querySelector('span')).color)fail.push(el.id)
  }
  if(parseFloat(getComputedStyle(ui.querySelector('#delta section a')).fontSize)>=parseFloat(getComputedStyle(ui.querySelector('#delta summary')).fontSize))fail.push('levels')
  if(!document.fonts.check('600 15px Comfortaa','Ω.Π')||!ui.querySelector('#delta a')||ui.querySelectorAll('#lab a').length!==2)fail.push('font/links')
