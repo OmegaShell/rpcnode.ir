@@ -2,29 +2,13 @@
 
 # rpcnode.ir
 
-### R&D Publication Gateway
+### Canonical Omega gateway source
 
-rpcnode.ir publishes the current experimental versions of Omega products developed in OmegaLab for inspection and testing. OmegaLab is the independent research and management environment, not the public product frontend. Commercial deployment at omegashell.omegadn.ir is a separate product-owner decision.
+This repository is the canonical source for the Omega gateway. The client-side application is the static site at the repository root; the server-side reference adapter is in `backend/omega-agent/`. Omega Lab is a login-protected collection of tools, not a separate development source.
 
-It is designed to provide a unified entry point for multi-blockchain RPC infrastructure, MCP services and the wider Omega product family.
+GitHub Pages is the review surface. The commercial deployment managed by Hamed is a separate runtime and is updated only after approval of an exact revision. No runtime deployment is implied by a commit.
 
-<!-- omega-maturity-v2 -->
-
-## Development at a glance
-
-<img src="https://raw.githubusercontent.com/OmegaShell/.github/main/profile/assets/maturity-3.svg" width="156" alt="Application — 3/6"/> **Application · 3/6** — R&D publication application
-
-OmegaShell v0.2 adds a nine-product dashboard, preserving the four existing implementations and the shared chat client. The five new routes are explicitly labeled development previews; they do not imply operational services.
-
-**Source strategy:** [Distribution](https://github.com/OmegaShell/OmegaShell) · [GitHub Pages baseline](https://omegashell.github.io/rpcnode.ir/). This domain is experimental, not commercial; production acceptance is separate.
-
-**Next step:** Connect and validate the remaining product implementations. Commercial acceptance stays independent.
-
-**Commercial launch:** separate product-owner acceptance; not certified by this review.
-
-[Six-stage maturity model](https://github.com/OmegaShell#six-stage-product-maturity) · Updated 2026-12-21
-
-<!-- end omega-maturity-v2 -->
+[Client/server architecture and migration notes](docs/architecture.md) · [Review site](https://omegashell.github.io/rpcnode.ir/)
 
 ## Development Scope
 

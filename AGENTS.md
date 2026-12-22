@@ -1,12 +1,9 @@
-# rpcnode.ir | تحویل فاز سوم
+# Omega gateway source rules
 
-شاخهٔ `phase03` برای [بازبینی PR شمارهٔ ۱](https://github.com/OmegaShell/rpcnode.ir/pull/1) باز است. مبنای پیاده‌سازی `bb79ddf` است. [گزارش تحویل و آزمون‌ها](docs/phase03-handoff.md) را قبل از کار بخوانید.
-
-- محدودهٔ فعلی بازبینی است. فاز بعدی، ادغام و تغییر Production حامد مجاز نیست.
-- برای GitHub از gh احرازهویت‌شده روی omega-chain استفاده کنید. داده و اسرار واقعی را وارد آزمون یا مخزن نکنید.
-- بررسی را از shared/omega-chat.js، shared/customer.css و ai.html شروع کنید. پیشخوان و صفحهٔ کامل از customerChat و API هم‌مبدأ استفاده می‌کنند. /api/me مدل‌ها و هویت را می‌دهد. شناسهٔ گفتگو و انتخاب مدل در sessionStorage به کاربر وابسته‌اند. تاریخچه از /api/chats می‌آید و Gateway مالکیت را کنترل می‌کند. مسیر omegashell.github.io همچنان رفتار قبلی را دارد.
-- نتیجهٔ اجرای محلی و آزمون ساختگی را جدا ثبت کنید. تغییر قرارداد مشترک را در گزارش هر مخزن مرتبط منعکس کنید.
-
-نسخه نمایشی فاز سوم در مخزن مستقل omega-phase03-preview منتشر می‌شود. لینک Xi به اکسپلورر و Psi به صفحهٔ تحلیل محلی می‌رود. مسیر اجرای یکپارچه /lab/phase03/ است.
-
-آخرین وضعیت در بخش Current live verification از docs/phase03-handoff.md است. اتصال آزمایشی سه سرویس واقعی است. اسرار، نشست، دادهٔ شخصی و فایل‌های محیط را منتشر نکنید.
+- main in rpcnode.ir is the canonical gateway source.
+- Preserve the current client design and all working integrations.
+- Client-side static files and server-side source have distinct roles.
+- Omega Lab is a login-protected tool collection, not a parallel development repository.
+- GitHub Pages is for review; production deployment requires explicit approval and an exact commit.
+- Never publish credentials, sessions or customer data.
+- See docs/architecture.md for API contracts and outstanding verification.

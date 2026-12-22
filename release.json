@@ -1,8 +1,8 @@
 {
   "version": "v0.2",
-  "environment": "R&D",
+  "environment": "source-review",
   "publication_domain": "rpcnode.ir",
-  "product_versions_developed_in": "OmegaLab",
+  "product_versions_developed_in": "GitHub",
   "commercial_acceptance": "not confirmed",
   "products": [
     {
@@ -70,5 +70,6 @@
       "level": 4,
       "page": "status preview"
     }
-  ]
+  ],
+  "canonical_repository": "OmegaShell/rpcnode.ir"
 }
