@@ -2,7 +2,9 @@
 (() => {
   'use strict';
   if (document.querySelector('omega-agent-chat')) return;
-  if(location.hostname !== "omegashell.github.io" && location.protocol.startsWith("http")) return customerChat();
+  // The public gateway uses its public adapter; authenticated lab routes retain customer chat.
+  const publicGateway = location.hostname === "rpcnode.ir" || location.hostname === "www.rpcnode.ir";
+  if(!publicGateway && location.hostname !== "omegashell.github.io" && location.protocol.startsWith("http")) return customerChat();
   const locale = document.documentElement.hasAttribute('data-omega-i18n') ? window.OmegaLocale : null;
   const chatDictionary = {"fa":{"open":"باز کردن دستیار امگا","dialog":"گفتگو با امگا","agent":"دستیار امگا","reset":"گفتگوی جدید","close":"بستن گفتگو","write":"پیام به امگا","placeholder":"از امگا بپرسید…","send":"ارسال","caption":"دستیار عمومی هوش مصنوعی. اطلاعات شخصی یا مالی را وارد نکنید. تاریخچه در همین تب می‌ماند؛ عبارت جست‌وجوی وب به سرویس جست‌وجو ارسال می‌شود.","interrupted":"پیام قبلی هنگام جابه‌جایی قطع شد. برای جلوگیری از ارسال تکراری، خودکار دوباره ارسال نمی‌شود.","working":"امگا در حال پاسخ‌گویی است…","busy":"سرویس مشغول است (HTTP {code}). پیام محفوظ است؛ پس از آزاد شدن سرویس دوباره ارسال کن.","invalid":"پاسخ معتبر دریافت نشد (HTTP {code}).","timeout":"زمان انتظار پایان یافت؛ ممکن است پردازش سرور هنوز ادامه داشته باشد. پیام دوباره ارسال نشده است.","network":"ارتباط مرورگر با API ناموفق بود (شبکه یا CORS). پیام محفوظ است.","failure":"ارتباط ناموفق بود."},"en":{"open":"Open Omega Agent","dialog":"Chat with Omega","agent":"Omega Agent","reset":"New chat","close":"Close chat","write":"Write to Omega","placeholder":"Ask Omega...","send":"Send","caption":"Public AI assistant. Do not share personal or financial information. History stays in this tab; web search queries are sent to the search provider.","interrupted":"The previous request was interrupted during navigation. It will not be resent automatically.","working":"Omega is responding…","busy":"The service is busy (HTTP {code}). Your message is saved; retry when the service is available.","invalid":"No valid response received (HTTP {code}).","timeout":"The request timed out; the server may still be processing it. The message was not resent.","network":"The API connection failed (network or CORS). Your message is saved.","failure":"The connection failed."},"ar":{"open":"فتح مساعد أوميغا","dialog":"المحادثة مع أوميغا","agent":"مساعد أوميغا","reset":"محادثة جديدة","close":"إغلاق المحادثة","write":"اكتب إلى أوميغا","placeholder":"اسأل أوميغا…","send":"إرسال","caption":"مساعد ذكاء اصطناعي عام. لا تشارك معلومات شخصية أو مالية. يبقى السجل في هذه التبويبة؛ ترسل عبارة البحث إلى مزود البحث.","interrupted":"انقطع الطلب السابق أثناء التنقل. لن يُعاد إرساله تلقائيًا.","working":"أوميغا يجيب الآن…","busy":"الخدمة مشغولة (HTTP {code}). رسالتك محفوظة؛ أعد المحاولة عند توفر الخدمة.","invalid":"لم يتم تلقي رد صالح (HTTP {code}).","timeout":"انتهت مهلة الانتظار؛ قد يستمر الخادم في معالجة الطلب. لم تُعد إرسال الرسالة.","network":"فشل الاتصال بواجهة API (الشبكة أو CORS). رسالتك محفوظة.","failure":"فشل الاتصال."}};
   if(locale) locale.register('chat',chatDictionary);
@@ -10,7 +12,7 @@
   const tr = (key, vars={}) => locale ? locale.t('chat',key,vars) : chatDictionary[legacyEnglish.has(key)?'en':'fa'][key].replace(/\{(\w+)\}/g,(_,name)=>String(vars[name]??''));
   let statusKey='', statusVars={};
   const KEY = 'omega.chat.session.v1';
-  const API = 'https://rpcnode.omegadn.ir/omega/chat';
+  const API = publicGateway ? 'https://api.rpcnode.ir/omega/chat' : 'https://rpcnode.omegadn.ir/omega/chat';
   function shortcut(e){
     if(e.key!=='Enter'||e.isComposing)return
     let ctrl=false
