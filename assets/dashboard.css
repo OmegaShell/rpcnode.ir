@@ -147,3 +147,30 @@ body>header .actions>.btn.square:hover{background:color-mix(in srgb,currentColor
 @media(max-width:600px){body>header{--control:30px;--icon:16px}}
 
 .dashboard .hero .prompt{margin-block-start:9px}
+
+/* OmegaShell home: fit the full 3×3 square grid in one desktop viewport.
+   Short windows retain normal scrolling rather than clipping content. */
+.omega-home .dashboard .hero,
+.omega-home .dashboard .grid,
+.omega-home .dashboard .foot {
+  width: min(100%, 600px, max(270px, calc(100dvh - 245px)));
+  margin-inline: auto;
+}
+.omega-home .dashboard .hero .prompt { width: 100%; max-width: none; }
+@media (min-width: 601px) and (min-height: 640px) {
+  .omega-home { --home-grid: min(100%, 570px, max(334px, calc(100dvh - 272px))); }
+  .omega-home > header { padding-block: 9px; }
+  .omega-home .dashboard { padding-block: 0 8px; }
+  .omega-home .dashboard .hero,
+  .omega-home .dashboard .grid,
+  .omega-home .dashboard .foot { width: var(--home-grid); }
+  .omega-home .dashboard .hero { padding: 4px 0 9px; }
+  .omega-home .dashboard .core img { width: 54px; height: 54px; display: block; margin: auto; }
+  .omega-home .dashboard .hero h1 { font-size: 21px; line-height: 1.22; margin: 4px 0 6px; }
+  .omega-home .dashboard .hero .prompt { margin-block-start: 0; padding: 5px; border-radius: 15px; }
+  .omega-home .dashboard .prompt input { padding-block: 5px; }
+  .omega-home .dashboard .prompt button { padding: 8px 16px; border-radius: 10px; }
+  .omega-home .dashboard .hero small { margin-top: 5px; font-size: 10.5px; line-height: 1.4; }
+  .omega-home .dashboard .grid { gap: 9px; }
+  .omega-home .dashboard .foot { margin-top: 9px; line-height: 1.35; }
+}
