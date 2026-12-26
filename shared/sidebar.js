@@ -98,10 +98,10 @@ details section :is(a,button,select),.soon{padding:6px;border-radius:7px}
   }
   window.addEventListener('omega:locale',translate)
   const products=[
-    'ai AI AI Assistant|دستیار هوشمند','pi Π Infrastructure|زیرساخت','xi Ξ Explorer|اکسپلورر',
-    'psi Ψ Analytics|تحلیل بلاکچین','theta Θ Wallet|کیف پول','tau Τ Tokenization|توکن‌سازی',
-    'phi Φ Finance & Billing|امور مالی و اعتبار','iota Ι Identity Profile|هویت و پروفایل',
-    'mu Μ Messenger|پیام‌رسان','delta Δ Storage|ذخیره‌سازی','lab L Laboratory|آزمایشگاه']
+    'ai AI AI Assistant|دستیار هوشمند','iota Ι Identity Profile|هویت و پروفایل','theta Θ Wallet|کیف پول',
+    'phi Φ Finance & Billing|امور مالی و اعتبار','pi Π Infrastructure|زیرساخت','psi Ψ Analytics|تحلیل بلاکچین',
+    'xi Ξ Explorer|اکسپلورر','tau Τ Tokenization|توکن‌سازی','delta Δ Storage|ذخیره‌سازی',
+    'mu Μ Messenger|پیام‌رسان','lab L Laboratory|آزمایشگاه']
   for(const product of products){
     const [id,code,...title]=product.split(' ')
     const item=document.createElement('details')
@@ -196,7 +196,14 @@ details section :is(a,button,select),.soon{padding:6px;border-radius:7px}
         add('output').textContent=hash
       })
       pending('Token portfolio and history|فهرست توکن‌ها و تاریخچه')
-    }else if(id==='pi'||id==='xi'){
+    }else if(id==='xi'){
+      add('small','TRON explorer · independent pilot|مرورگر مستقل آزمایشی ترون')
+      const block=input('Block number|شماره بلاک')
+      action('Find block in Explorer|جست‌وجوی بلاک در اکسپلورر',async()=>{
+        if(!/^\d+$/.test(block.value))throw Error()
+        window.location.assign('https://api.rpcnode.ir/block/'+BigInt(block.value).toString())
+      })
+    }else if(id==='pi'){
       add('small','Network|شبکه')
       const network=add('select')
       for(const [v,n] of evm)network.add(new Option(n,v))
@@ -303,6 +310,7 @@ details section :is(a,button,select),.soon{padding:6px;border-radius:7px}
         }
         pending('Custom providers and API keys|ارائه‌دهنده سفارشی و کلید API')
       }else if(id==='xi'){
+        link('Open Blockscout|باز کردن اکسپلورر','https://api.rpcnode.ir/')
         add('small','Block data · Omega RPC|دادهٔ بلاک · Omega RPC')
         select('explorer','Explorer network|شبکه اکسپلورر',evm,v=>{
           const field=document.querySelector('[data-operations="xi"] select')
