@@ -140,5 +140,12 @@ if(typeof document!=="undefined"){
  function download(data,type,ext){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="OmegaPsi-"+new Date().toISOString().slice(0,10)+"."+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  $("json").addEventListener("click",()=>download(JSON.stringify({generated_at:new Date().toISOString(),risk:"not_validated",raw_results:results,filtered_results:visibleResults,list_mode:$("listMode").value,selected_lists:[...chosen]},null,2),"application/json","json"));
  $("csv").addEventListener("click",()=>download("\uFEFF"+toCsv(flatten(visibleResults)),"text/csv;charset=utf-8","csv"));
- health();loadCoverage();loadLists();
+ function openExample(kind,value,from="",to=""){if(busy)return;$("network").value="tron";networkChange();$("kind").value=kind;kindChange();$("value").value=value;$("from").value=from;$("to").value=to;$("include").value="";$("exclude").value="";if(ready){try{execute([buildPath(kind,value,from,to,"","")]);}catch(e){setStatus(e.message,"error");}}}
+ $("exampleBlock").onclick=()=>openExample("block","89154947");
+ $("exampleTx").onclick=()=>openExample("tx","069c2f492699db1a76447eee185f1a4d49ce9466ca0957ffadcca6c8670b7824");
+ $("exampleGraph").onclick=()=>openExample("graph","TSUUVjysXV8YqHytSNjfkNXnnB49QDvZpx","89154926","89154975");
+ $("exampleAlert").onclick=()=>openExample("graph","TA3941uFAvmVibSkQ6fMJXxmaSNovX86mz","89154926","89154975");
+ // Initial result is a clearly labelled historical example fetched from the live Ψ API, not a fixture.
+ $("network").value="tron";networkChange();$("value").value="89154947";
+ health().then(()=>{if(ready&&!busy&&$("kind").value==="block"&&$("value").value==="89154947"&&$("network").value==="tron")openExample("block","89154947");});loadCoverage();loadLists();
 }
