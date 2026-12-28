@@ -57,6 +57,9 @@ if(typeof document!=="undefined"){
     return d;
    }finally{clearTimeout(t);}
  }
+ async function loadCoverage(){
+  try{const d=await get('/psi/api/v1/psi/coverage',12000);if(!Array.isArray(d.published_ranges)||!d.span||!Number.isFinite(d.coverage_percent)||d.span_positions<=0)throw Error('پاسخ پوشش نامعتبر است');const nf=new Intl.NumberFormat('fa-IR');$('coveragePct').textContent=nf.format(d.coverage_percent)+'٪';$('coverageBlocks').textContent=nf.format(d.published_positions);$('coverageGaps').textContent=nf.format(d.gap_positions);$('coverageStart').textContent=String(d.span[0]);$('coverageEnd').textContent=String(d.span[1]);$('coverageUpdated').textContent='زمان خواندن رجیستر: '+new Date(d.as_of).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'})+' تهران | '+nf.format(d.published_ranges.length)+' بازه';$('coverageIntervals').textContent=d.published_ranges.map(r=>r.join(' – ')).join('  |  ');const svg=$('coverageBand');svg.replaceChildren();for(const [a,b] of d.published_ranges){const rect=el('rect',{x:800*(a-d.span[0])/d.span_positions,y:0,width:800*(b-a+1)/d.span_positions,height:26,fill:'#F2B705'});rect.append(el('title',{},`${a} – ${b}`));svg.append(rect);}$('coverageKpis').hidden=false;$('coverageChart').hidden=false;}catch(e){$('coverageUpdated').textContent='پوشش در دسترس نیست؛ صفر فرض نمی‌شود. '+e.message;}
+ }
  async function health(){
   try{let h=await get("/psi/api/healthz",7000);ready=h.status==="ready"&&h.service==="omega-psi-readonly";$("health").textContent=ready?"API خواندنی در دسترس · TRON USDT":"API آماده نیست";}
   catch(e){ready=false;$("health").textContent="API هنوز در دسترس نیست · "+e.message;}
@@ -119,5 +122,5 @@ if(typeof document!=="undefined"){
  function download(data,type,ext){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="OmegaPsi-"+new Date().toISOString().slice(0,10)+"."+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  $("json").addEventListener("click",()=>download(JSON.stringify({generated_at:new Date().toISOString(),risk:"not_validated",results},null,2),"application/json","json"));
  $("csv").addEventListener("click",()=>download("\uFEFF"+toCsv(flatten(results)),"text/csv;charset=utf-8","csv"));
- health();
+ health();loadCoverage();
 }
