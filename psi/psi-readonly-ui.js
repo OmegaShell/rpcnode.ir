@@ -45,9 +45,9 @@ function toCsv(rows){let cols=[...new Set(rows.flatMap(x=>Object.keys(x)))];retu
 if(typeof module!=="undefined")module.exports={buildPath,amount,parseFile,csvCell,coverageText,flatten,toCsv};
 if(typeof document!=="undefined"){
  const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
- let results=[],pendingHashes=[],busy=false,ready=false;
+ let results=[],visibleResults=[],pendingHashes=[],busy=false,ready=false,publicLists=[],customLists=[],chosen=new Set(),lastListSnapshot=null;
  const setStatus=(text,state="")=>{$("status").textContent=text;$("status").dataset.state=state;};
- function buttons(){$("run").disabled=busy||!ready;$("batch").disabled=busy||!ready||!pendingHashes.length;$("json").disabled=busy||!results.length;$("csv").disabled=busy||!flatten(results).length;}
+ function buttons(){$("run").disabled=busy||!ready||$("network").value!=="tron";$("batch").disabled=busy||!ready||$("network").value!=="tron"||!pendingHashes.length;$("json").disabled=busy||!results.length;$("csv").disabled=busy||!flatten(visibleResults).length;$("applyLists").disabled=busy||!results.length;}
  async function get(path,timeout=14000){
    const c=new AbortController(),t=setTimeout(()=>c.abort(),timeout);
    try{
@@ -61,17 +61,34 @@ if(typeof document!=="undefined"){
   try{const d=await get('/psi/api/v1/psi/coverage',12000);if(!Array.isArray(d.published_ranges)||!d.span||!Number.isFinite(d.coverage_percent)||d.span_positions<=0)throw Error('پاسخ پوشش نامعتبر است');const nf=new Intl.NumberFormat('fa-IR');$('coveragePct').textContent=nf.format(d.coverage_percent)+'٪';$('coverageBlocks').textContent=nf.format(d.published_positions);$('coverageGaps').textContent=nf.format(d.gap_positions);$('coverageStart').textContent=String(d.span[0]);$('coverageEnd').textContent=String(d.span[1]);$('coverageUpdated').textContent='زمان خواندن رجیستر: '+new Date(d.as_of).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'})+' تهران | '+nf.format(d.published_ranges.length)+' بازه';$('coverageIntervals').textContent=d.published_ranges.map(r=>r.join(' – ')).join('  |  ');const svg=$('coverageBand');svg.replaceChildren();for(const [a,b] of d.published_ranges){const rect=el('rect',{x:800*(a-d.span[0])/d.span_positions,y:0,width:800*(b-a+1)/d.span_positions,height:26,fill:'#F2B705'});rect.append(el('title',{},`${a} – ${b}`));svg.append(rect);}$('coverageKpis').hidden=false;$('coverageChart').hidden=false;}catch(e){$('coverageUpdated').textContent='پوشش در دسترس نیست؛ صفر فرض نمی‌شود. '+e.message;}
  }
  async function health(){
-  try{let h=await get("/psi/api/healthz",7000);ready=h.status==="ready"&&h.service==="omega-psi-readonly";$("health").textContent=ready?"API خواندنی در دسترس · TRON USDT":"API آماده نیست";}
+  try{let h=await get("/psi/api/healthz",7000);ready=h.status==="ready"&&h.service==="omega-psi-readonly";$("health").textContent=ready?"API خواندنی در دسترس":"API آماده نیست";}
   catch(e){ready=false;$("health").textContent="API هنوز در دسترس نیست · "+e.message;}
   buttons();
  }
+ const listNames={ofac_sdn:"OFAC SDN",tether_blacklist:"Tether Blacklist"};
+ function allLists(){return [...publicLists,...customLists];}
+ function selectedLists(){return allLists().filter(l=>chosen.has(l.id));}
+ function matches(address){return selectedLists().filter(l=>l.set.has(String(address)));}
+ function tag(host,address){for(const l of matches(address)){const b=document.createElement("span");b.className="list-tag";b.textContent='#'+l.name.replace(/\s+/g,'_');host.append(' ',b);}}
+ function drawLists(){const cards=$("listCards");cards.replaceChildren();for(const l of allLists()){const card=document.createElement('div');card.className='list-card';const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=chosen.has(l.id);check.addEventListener('change',()=>{check.checked?chosen.add(l.id):chosen.delete(l.id);if(results.length)render();});const name=document.createElement('strong');name.textContent=l.name;label.append(check,name);card.append(label);let c=document.createElement('p');c.className='count';c.textContent=String(l.addresses.length);card.append(c);let info=document.createElement('p');info.textContent=l.private?'خصوصی · ذخیره در مرورگر':`TRON · منبع عمومی · تاریخ آخرین ثبت: ${l.updated||'ناموجود'}${l.synced?' · آخرین همگام‌سازی: '+l.synced:''}`;card.append(info);let example=document.createElement('button');example.type='button';example.textContent='نمونهٔ آدرس';example.disabled=!l.addresses.length;example.addEventListener('click',()=>{$('network').value='tron';networkChange();$('kind').value='graph';kindChange();$('value').value=l.addresses[0];$('from').value='89154926';$('to').value='89154975';renderAlerts([{address:l.addresses[0],list:l.name}]);});card.append(example);if(l.private){let del=document.createElement('button');del.type='button';del.textContent='حذف';del.onclick=()=>{customLists=customLists.filter(v=>v.id!==l.id);chosen.delete(l.id);saveCustom();drawLists();if(results.length)render();};card.append(del);}cards.append(card);}}
+ function saveCustom(){try{localStorage.setItem('omega.psi.custom-lists.v1',JSON.stringify(customLists.map(({set,...v})=>v)));}catch(e){$('customStatus').textContent='ذخیره محلی ناموفق؛ فهرست فقط در این نشست است.';}}
+ function restoreCustom(){try{const v=JSON.parse(localStorage.getItem('omega.psi.custom-lists.v1')||'[]');customLists=v.filter(x=>x.private&&Array.isArray(x.addresses)&&x.addresses.every(a=>ADDR.test(a))).slice(0,20).map(x=>({...x,set:new Set(x.addresses)}));}catch{customLists=[];}}
+ async function loadLists(){restoreCustom();for(const l of customLists)chosen.add(l.id);try{const d=await get('/psi/public-lists.json',7000);lastListSnapshot=d.snapshot_at;publicLists=d.lists.filter(l=>l.chain_id===728126428&&listNames[l.source_key]&&Array.isArray(l.addresses)).map(l=>({id:l.source_key,name:listNames[l.source_key],addresses:l.addresses.filter(a=>ADDR.test(a)),set:new Set(l.addresses.filter(a=>ADDR.test(a))),updated:l.last_assertion_update?.slice(0,10),synced:l.last_synced_at?.slice(0,10),private:false}));for(const l of publicLists)chosen.add(l.id);drawLists();if(results.length)render();}catch(e){drawLists();const m=document.createElement('p');m.className='muted';m.textContent='فهرست عمومی در دسترس نیست؛ نبود تطبیق فرض نمی‌شود.';$('listCards').prepend(m);}}
+ $('customFile').addEventListener('change',async()=>{const f=$('customFile').files[0];if(f&&f.size<=1000000)$('customAddresses').value=await f.text();});
+ $('addList').addEventListener('click',()=>{const name=$('customName').value.trim();const addresses=[...new Set($('customAddresses').value.split(/[\s,;]+/).map(x=>x.trim()).filter(x=>ADDR.test(x)))];if(!name||!addresses.length||addresses.length>5000||customLists.length>=20){$('customStatus').textContent='نام و ۱ تا ۵۰۰۰ آدرس T معتبر وارد کنید (حداکثر ۲۰ لیست).';return;}const l={id:'custom:'+Date.now(),name,addresses,set:new Set(addresses),private:true};customLists.push(l);chosen.add(l.id);saveCustom();drawLists();$('customStatus').textContent=`${addresses.length} آدرس در فهرست خصوصی مرورگر ثبت شد.`;$('customName').value='';$('customAddresses').value='';});
+ function addressesOf(row){return [row.from_id,row.to_id,row.counterparty_id].filter(Boolean);}
+ function applyListFilters(raw){const mode=$('listMode').value;if(mode==='tag'||!selectedLists().length)return raw;return raw.map(r=>{if(r.error)return r;const pred=o=>mode==='include'?addressesOf(o).some(a=>matches(a).length):!addressesOf(o).some(a=>matches(a).length);const d={...r.data};if(Array.isArray(d.transfers))d.transfers=d.transfers.filter(pred);if(Array.isArray(d.edges))d.edges=d.edges.filter(pred);return {...r,data:d};});}
+ function renderAlerts(extra=[]){const box=$('listAlerts');box.replaceChildren();const hits=new Map();for(const row of extra)hits.set(row.address+'|'+row.list,row);for(const r of results){if(r.error)continue;const d=r.data;const a=[d.address,...(d.transfers||[]).flatMap(addressesOf),...(d.edges||[]).flatMap(addressesOf)].filter(Boolean);for(const address of a)for(const l of matches(address))hits.set(address+'|'+l.name,{address,list:l.name});}if($('kind').value==='graph'&&ADDR.test($('value').value))for(const l of matches($('value').value))hits.set($('value').value+'|'+l.name,{address:$('value').value,list:l.name});if(!hits.size){if(results.length){const p=document.createElement('div');p.className='list-alert info';p.textContent=publicLists.length?'در آدرس‌های همین پاسخ، تطبیق با فهرست‌های انتخاب‌شده پیدا نشد؛ این به معنی بی‌ریسک بودن یا بررسی کل تاریخچه نیست.':'فهرست عمومی هنوز در دسترس نیست؛ تطبیق بررسی نشده.';box.append(p);}return;}for(const h of hits.values()){const d=document.createElement('div');d.className='list-alert';d.textContent='تطبیق ثبت‌شده با #'+h.list.replace(/\s+/g,'_')+' — ';const a=document.createElement('span');a.className='ltr';a.textContent=h.address;d.append(a);box.append(d);}}
+ $('applyLists').addEventListener('click',()=>{if(results.length)render();});$('listMode').addEventListener('change',()=>{if(results.length)render();});
+ function networkChange(){const n=$('network').value;$('networkMessage').textContent=n==='tron'?'دادهٔ TRON USDT متصل؛ فهرست‌های عمومی ثبت‌شده برای همین شبکه‌اند.':n?'RPC در پای فهرست شده است، ولی انتشار ایندکس سای برای این شبکه هنوز تأیید نشده.':'شبکه را انتخاب کنید؛ ایندکس‌های موجود جدا از RPC هستند.';$('coverageDashboard').hidden=!!n&&n!=='tron';results=[];visibleResults=[];$('tables').replaceChildren();$('listAlerts').replaceChildren();$('graphWrap').hidden=true;$('kpis').hidden=true;$('coverage').textContent='';$('raw').textContent='—';setStatus('نتیجه‌ای ثبت نشده است.');buttons();}
+ $('network').addEventListener('change',networkChange);
  function table(title,rows,cols){
   let h=document.createElement("h3");h.textContent=title;$("tables").append(h);
   if(!rows.length){let p=document.createElement("p");p.textContent="هیچ ردیفی در پاسخ این درخواست نیست. پوشش و محدودیت را بررسی کنید.";$("tables").append(p);return;}
   const t=document.createElement("table"),thead=document.createElement("thead"),head=document.createElement("tr");
   for(const [label] of cols){let e=document.createElement("th");e.textContent=label;head.append(e);}thead.append(head);t.append(thead);
   const tb=document.createElement("tbody");
-  for(const row of rows){let tr=document.createElement("tr");for(const [label,key,fn] of cols){let td=document.createElement("td");td.textContent=String(fn?fn(row):row[key]??"—");if(["tx_id","from_id","to_id","counterparty_id","event_path"].includes(key))td.className="hash";tr.append(td);}tb.append(tr);}
+  for(const row of rows){let tr=document.createElement("tr");for(const [label,key,fn] of cols){let td=document.createElement("td");td.textContent=String(fn?fn(row):row[key]??"—");if(["tx_id","from_id","to_id","counterparty_id","event_path"].includes(key))td.className="hash";if(["from_id","to_id","counterparty_id"].includes(key))tag(td,row[key]);tr.append(td);}tb.append(tr);}
   t.append(tb);$("tables").append(t);
  }
  function el(tag,attrs={},text){let e=document.createElementNS(NS,tag);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
@@ -87,10 +104,10 @@ if(typeof document!=="undefined"){
    const line=el("line",{x1:start.x+off*dx/dist,y1:start.y+off*dy/dist,x2:end.x-off*dx/dist,y2:end.y-off*dy/dist,stroke:"#F2B705","stroke-width":1.8,opacity:.75});
    if(inbound||outbound)line.setAttribute("marker-end","url(#tip)");
    svg.append(line);
-   const g=el("g",{tabindex:0,role:"button","aria-label":String(r.counterparty_id),style:"cursor:pointer"});
-   g.append(el("circle",{cx:x,cy:y,r:18,fill:"#202019",stroke:"#F2B705","stroke-width":2}));
+   const labels=matches(r.counterparty_id);const g=el("g",{tabindex:0,role:"button","aria-label":String(r.counterparty_id),style:"cursor:pointer"});
+   g.append(el("circle",{cx:x,cy:y,r:18,fill:"#202019",stroke:labels.length?"#ffb45c":"#F2B705","stroke-width":labels.length?4:2}));
    g.append(el("text",{x,y:y+31,"font-size":10,fill:"#fffdf0","text-anchor":"middle"},String(r.counterparty_id).slice(0,7)+"…"));
-   const reveal=()=>{$("nodeDetails").textContent=String(r.counterparty_id)+" | "+String(r.direction)+" | "+amount(r.total_raw,6)+" USDT | "+String(r.transfer_count)+" transfer(s)";};
+   if(labels.length)g.append(el("text",{x,y:y-25,"font-size":10,fill:"#ffb45c","text-anchor":"middle"},labels.map(l=>"#"+l.name.replace(/\s+/g,"_")).join(" ")));const reveal=()=>{$("nodeDetails").textContent=String(r.counterparty_id)+" | "+String(r.direction)+" | "+amount(r.total_raw,6)+" USDT | "+String(r.transfer_count)+" transfer(s) "+labels.map(l=>"#"+l.name.replace(/\s+/g,"_")).join(" ");};
    g.addEventListener("click",reveal);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();reveal();}});
    svg.append(g);
   });
@@ -99,28 +116,29 @@ if(typeof document!=="undefined"){
  function render(){
   $("tables").replaceChildren();$("graphWrap").hidden=true;$("kpis").hidden=true;$("coverage").textContent="";$("raw").textContent=JSON.stringify(results,null,2);
   if(results.length===1&&!results[0].error){const d=results[0].data,rs=d.transfers||d.edges||[];const vals=rs.map(x=>BigInt(x.amount_raw??x.total_raw));const exact=rs.every(x=>x.decimals===undefined||Number(x.decimals)===6);$("kpiCount").textContent=String(rs.length);$("kpiTotal").textContent=exact?amount(vals.reduce((a,b)=>a+b,0n).toString(),6):"—";$("kpiCoverage").textContent=d.coverage?.complete_for_requested_range&&!d.truncated?"کامل در بازه":"محدود";$("kpis").hidden=false;}
-  for(const r of results){
+  visibleResults=applyListFilters(results);renderAlerts();
+  for(const r of visibleResults){
    if(r.error){const p=document.createElement("p");p.textContent=r.request+" · "+r.error;p.className="status";p.dataset.state="error";$("tables").append(p);continue;}
    const d=r.data;const p=document.createElement("p");p.className="muted small";p.textContent=coverageText(d.coverage)+(d.truncated?" | نتیجه محدود شده":"");$("tables").append(p);
    if(Array.isArray(d.transfers))table("انتقال‌ها · "+String(d.asset||""),d.transfers,[["بلوک","position"],["تراکنش","tx_id"],["مبدأ","from_id"],["مقصد","to_id"],["مقدار USDT","amount_raw",x=>amount(x.amount_raw,x.decimals)],["مسیر رویداد","event_path"],["زمان","block_time"]]);
    if(Array.isArray(d.edges)){showGraph(d);table("طرف‌های مقابل · "+String(d.address),d.edges,[["جهت","direction"],["آدرس","counterparty_id"],["حجم USDT","total_raw",x=>amount(x.total_raw,6)],["تعداد","transfer_count"]]);}
   }
   if(results.length===1&&!results[0].error)$("coverage").textContent=coverageText(results[0].data.coverage);
-  const ok=results.filter(x=>!x.error).length;setStatus(ok+" پاسخ موفق از "+results.length+" استعلام. "+(ok===results.length?"":"خطاها و پوشش ناتمام را در جدول ببینید."),ok===results.length?"ok":"error");buttons();
+  const ok=results.filter(x=>!x.error).length;const originalRows=flatten(results).length,shownRows=flatten(visibleResults).length;setStatus(ok+" پاسخ موفق از "+results.length+" استعلام. "+(shownRows!==originalRows?`فیلتر فهرست: ${shownRows} از ${originalRows} ردیف. `:"")+(ok===results.length?"":"خطاها و پوشش ناتمام را در جدول ببینید."),ok===results.length?"ok":"error");buttons();
  }
  async function requestOne(path){try{return {request:path,data:await get(path)};}catch(e){return {request:path,error:e.message};}}
- async function execute(paths){if(busy||!ready)return;busy=true;results=[];$("kpis").hidden=true;$("tables").replaceChildren();$("graphWrap").hidden=true;$("coverage").textContent="";$("raw").textContent="در حال دریافت";buttons();
+ async function execute(paths){if(busy||!ready||$("network").value!=="tron")return;busy=true;results=[];$("kpis").hidden=true;$("tables").replaceChildren();$("graphWrap").hidden=true;$("coverage").textContent="";$("raw").textContent="در حال دریافت";buttons();
   try{for(const p of paths){setStatus("در حال استعلام "+(results.length+1)+" از "+paths.length);results.push(await requestOne(p));}}
   finally{busy=false;render();}
  }
  function kindChange(){let k=$("kind").value;let label=$("valueLabel");label.firstChild.nodeValue=k==="block"?"ارتفاع بلوک":k==="tx"?"هش تراکنش":"آدرس TRON";$("value").placeholder=k==="block"?"89154947":k==="tx"?"64 hexadecimal characters":"T…";$("value").value="";$("range").hidden=k!=="graph";}
  $("kind").addEventListener("change",kindChange);
- $("sample").addEventListener("click",()=>{let k=$("kind").value;$("value").value=k==="block"?"89154947":k==="tx"?"3c2bd61d1468ccfb3352034663d4d6e5bdd6daaca83309dee27a383906590c6f":"TAnyF9ZPbGC7BXRcoqVpoTQCfHZGfNh8Hm";if(k==="graph"){$("from").value="89154926";$("to").value="89154975";}});
+ $("sample").addEventListener("click",()=>{$("network").value="tron";networkChange();let k=$("kind").value;$("value").value=k==="block"?"89154947":k==="tx"?"3c2bd61d1468ccfb3352034663d4d6e5bdd6daaca83309dee27a383906590c6f":"TAnyF9ZPbGC7BXRcoqVpoTQCfHZGfNh8Hm";if(k==="graph"){$("from").value="89154926";$("to").value="89154975";}});
  $("query").addEventListener("submit",e=>{e.preventDefault();try{execute([buildPath($("kind").value,$("value").value,$("from").value,$("to").value,$("include").value,$("exclude").value)]);}catch(err){setStatus(err.message,"error");}});
  $("file").addEventListener("change",async()=>{pendingHashes=[];let f=$("file").files[0];try{if(!f||f.size>100000)throw Error("فایل معتبر با حداکثر ۱۰۰ KB انتخاب کنید.");pendingHashes=parseFile(await f.text());$("fileStatus").textContent=pendingHashes.length+" هش معتبر؛ آمادهٔ استعلام.";}catch(e){$("fileStatus").textContent=e.message;}buttons();});
  $("batch").addEventListener("click",()=>execute(pendingHashes.map(h=>BASE+"tx/"+h)));
  function download(data,type,ext){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="OmegaPsi-"+new Date().toISOString().slice(0,10)+"."+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
- $("json").addEventListener("click",()=>download(JSON.stringify({generated_at:new Date().toISOString(),risk:"not_validated",results},null,2),"application/json","json"));
- $("csv").addEventListener("click",()=>download("\uFEFF"+toCsv(flatten(results)),"text/csv;charset=utf-8","csv"));
- health();loadCoverage();
+ $("json").addEventListener("click",()=>download(JSON.stringify({generated_at:new Date().toISOString(),risk:"not_validated",raw_results:results,filtered_results:visibleResults,list_mode:$("listMode").value,selected_lists:[...chosen]},null,2),"application/json","json"));
+ $("csv").addEventListener("click",()=>download("\uFEFF"+toCsv(flatten(visibleResults)),"text/csv;charset=utf-8","csv"));
+ health();loadCoverage();loadLists();
 }
