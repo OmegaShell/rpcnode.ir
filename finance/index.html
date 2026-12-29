@@ -1,18 +1,5 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OmegaPhi | حساب مالی</title><link rel="icon" href="../assets/omega-phi.svg">
-<link rel="stylesheet" href="../shared/account.css">
-<body class="finance"><main>
-<header><div class="brand"><img width="36" src="../assets/omega-phi.svg" alt="">OmegaPhi</div><a href="../">پیشخوان</a><button id="logout" hidden>خروج</button></header>
-<div class="hero"><h1>حساب مالی</h1><div id="name">در حال دریافت اطلاعات</div>
-<div class="stats"><span>اعتبار باقی‌مانده<b id="balance">—</b></span><span>مصرف موفق<b id="usage">—</b></span><span>رزرو فعال<b id="held">—</b></span></div>
-واحد آزمایشی · OmegaLab<br></div>
-<nav><a href="../iota/">پروفایل</a><a href="../finance/">امور مالی</a><a href="../phi/">حسابداری</a><a href="#records">سوابق مصرف</a></nav>
-<div id="note" role="status"></div><div class="grid">
-<section><h2>افزایش اعتبار</h2><p>هر حساب یک بار می‌تواند ۱۰ واحد رایگان به موجودی آزمایشی اضافه کند.</p><button id="claim">دریافت ۱۰ واحد</button></section>
-<section><h2>تعرفه‌ها و بسته‌ها</h2><span class="tag">Omega AI · SmolLM2</span><p>هر پاسخ موفق یک واحد هزینه دارد. رزرو درخواست ناموفق آزاد می‌شود. این اعتبار ارزش پولی ندارد.</p></section>
-<section><h2>نرم‌افزار حسابداری</h2><p>دفتر حسابداری مستقل امگا با داده‌های محلی مرورگر</p><a class="action" href="../phi/">باز کردن حسابداری ←</a></section>
-<section><h2>بانکداری و پرداخت</h2><span class="tag">در حال توسعه</span><p>درگاه پرداخت، تسویهٔ بانکی و شارژ پولی در نسخهٔ آزمایشی فعال نیستند.</p></section>
-<section><h2>اشتراک و صورتحساب‌ها</h2><p>طرح آزمایشی با ۱۰۰ واحد اولیه، بدون تمدید خودکار. صورتحساب پولی و سابقهٔ پرداخت واقعی در این محیط وجود ندارد.</p><a href="../finance/">مدیریت اعتبار در OmegaPhi ←</a></section>
-<section id="records"><h2>مصرف و هزینهٔ خدمات</h2><div id="events">برای مشاهدهٔ ۱۵ درخواست اخیر وارد شوید.</div></section>
-</div></main><script src="../shared/account.js"></script><script defer src="../assets/theme.js"></script><script defer src="../shared/omega-locale.js"></script><script defer data-quick src="../shared/omega-chat.js"></script><script defer src="../shared/sidebar.js?v=single-2"></script><script defer src="../shared/apply-settings.js"></script></body></html>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OmegaPhi | حساب مالی</title><link rel="icon" href="../assets/omega-phi.svg"><link rel="stylesheet" href="../iota/iota.css"><style>:root{--brand:#008a00;--bg:#f4f8f4;--ink:#173519;--border:#d9eadb}.hero{background:linear-gradient(125deg,#008a00,#075a14)}</style></head><body><main><header><a href="../iota/">پروفایل</a><a class="brand" href="../"><img src="../assets/omega-phi.svg" alt=""><b>OmegaPhi</b></a><a href="../">پیشخوان</a></header>
+<section class="login-card" id="pending"><img class="hero-logo" src="../assets/omega-phi.svg" alt=""><h1>بررسی نشست…</h1></section>
+<section class="login-card" id="guest" hidden><img class="hero-logo" src="../assets/omega-phi.svg" alt=""><h1>حساب مالی امگا</h1><p>برای مشاهدهٔ حساب و مصرف شخصی، از طریق یوتا وارد شوید.</p><a class="google" href="../iota/">ورود به OmegaIota</a></section>
+<section class="login-card" id="error" hidden><h1>ارتباط با سرویس هویت برقرار نشد</h1><a class="google" href="../iota/">بررسی ورود</a></section>
+<div id="signed" hidden><div class="hero"><div><p>حساب مالی</p><h1 id="customer"></h1><p>واحد پرداخت و اعتبار پولی هنوز فعال نشده است.</p></div></div><div class="grid" style="margin-top:16px"><section><h2>اعتبار و تعرفه</h2><p>فعال نشده؛ هیچ وجهی به حساب شما منظور یا برداشت نشده است.</p></section><section><h2>مصرف ثبت‌شده MCP</h2><p id="total"></p><div id="events"></div></section><section><h2>صورتحساب و پرداخت</h2><p>صورتحساب پولی در این مرحله ارائه نمی‌شود.</p><a href="../phi/">ابزار حسابداری</a></section></div></div><footer>Ω · OmegaShell</footer></main><script src="./finance-session.js" defer></script></body></html>

@@ -1,21 +1,18 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OmegaIota | هویت و پروفایل</title><link rel="icon" href="../assets/omega-iota.svg">
-<link rel="stylesheet" href="../shared/account.css">
-<body class="identity"><main>
-<header><div class="brand"><img width="36" src="../assets/omega-iota.svg" alt="">OmegaIota</div><a href="../">پیشخوان</a><button id="logout" hidden>خروج</button></header>
-<div class="hero"><h1>هویت و پروفایل</h1><div id="name">در حال دریافت اطلاعات</div>
-<div class="stats"><span>اعتبار باقی‌مانده<b id="balance">—</b></span><span>مصرف موفق<b id="usage">—</b></span><span>رزرو فعال<b id="held">—</b></span></div>
-واحد آزمایشی · OmegaLab<br></div>
-<nav><a href="../iota/">پروفایل</a><a href="../finance/">امور مالی</a><a href="../phi/">حسابداری</a><a href="#records">سوابق مصرف</a></nav>
-<div id="note" role="status"></div><div class="grid">
-<section id="profile"><h2>اطلاعات شخصی</h2><small>شناسهٔ Keycloak</small><div id="uid" dir="ltr">—</div>
-<label>نام نمایشی<input id="display" maxlength="60"></label>
-<label>زبان ترجیحی<select id="lang"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option></select></label>
-<button id="save">ذخیرهٔ تنظیمات</button></section>
-<section><h2>نشست‌های فعال امگا</h2><div id="devices">برای مشاهده وارد شوید.</div></section>
-<section><h2>کیف پول</h2><p>آدرس عمومی کیف پول مرورگر ذخیره می‌شود. مالکیت تأیید نشده و مجوز برداشت داده نمی‌شود.</p>
-<input id="wallet" dir="ltr" aria-label="آدرس کیف پول" readonly><button id="connect">اتصال کیف پول</button> <button id="disconnect">حذف آدرس</button></section>
-<section><h2>اشتراک و صورتحساب‌ها</h2><p>طرح آزمایشی با ۱۰۰ واحد اولیه، بدون تمدید خودکار. صورتحساب پولی و سابقهٔ پرداخت واقعی در این محیط وجود ندارد.</p><a href="../finance/">مدیریت اعتبار در OmegaPhi ←</a></section>
-<section id="records"><h2>مصرف و هزینهٔ خدمات</h2><div id="events">برای مشاهدهٔ ۱۵ درخواست اخیر وارد شوید.</div></section>
-</div></main><script src="../shared/account.js"></script><script defer src="../assets/theme.js"></script><script defer src="../shared/omega-locale.js"></script><script defer data-quick src="../shared/omega-chat.js"></script><script defer src="../shared/sidebar.js?v=single-2"></script><script defer src="../shared/apply-settings.js"></script></body></html>
+<!doctype html><html lang="fa" dir="rtl" data-omega-i18n><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OmegaIota | ورود و هویت</title><link rel="icon" href="../assets/omega-iota.svg"><link rel="stylesheet" href="./iota.css"></head>
+<body data-page="iota"><main>
+<header><a href="../" class="home" data-l="home">پیشخوان</a><a class="brand" href="./"><img src="../assets/omega-iota.svg" alt=""><b>OmegaIota</b></a><button class="text-btn" id="language" type="button" aria-label="Language">EN</button></header>
+<div id="notice" role="status" aria-live="polite"></div>
+<section id="loading" class="login-card" aria-live="polite"><img class="hero-logo" src="../assets/omega-iota.svg" alt="OmegaIota"><h1 data-l="loading">در حال بررسی نشست…</h1></section>
+<section id="signin" class="login-card" hidden><img class="hero-logo" src="../assets/omega-iota.svg" alt="OmegaIota"><h1 data-l="signInTitle">ورود به امگا</h1><p data-l="signInDesc">یک حساب برای دسترسی به خدمات امگا.</p><a id="google" class="google" href="/iota/auth/login"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 48 48"><path fill="#4285F4" d="M43.61 24.46c0-1.39-.12-2.72-.35-4H24v7.58h11.03a9.43 9.43 0 0 1-4.09 6.19v5.15h6.62c3.87-3.57 6.05-8.82 6.05-14.92z"/><path fill="#34A853" d="M24 44c5.51 0 10.14-1.83 13.53-4.96l-6.62-5.15c-1.83 1.23-4.18 1.96-6.91 1.96-5.32 0-9.83-3.59-11.44-8.41H5.73v5.31A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.56 27.44a12 12 0 0 1 0-6.88v-5.31H5.73a20 20 0 0 0 0 17.5z"/><path fill="#EA4335" d="M24 11.85c3 0 5.69 1.03 7.81 3.05l5.86-5.86A19.16 19.16 0 0 0 24 4 20 20 0 0 0 5.73 15.25l6.83 5.31c1.61-4.82 6.12-8.71 11.44-8.71z"/></svg><span data-l="google">ورود با گوگل</span></a><div class="fine" data-l="passwordless">ورود امن با حساب Google، بدون ساخت رمز جدید.</div></section>
+<section id="unavailable" class="login-card" hidden><img class="hero-logo" src="../assets/omega-iota.svg" alt=""><h1 data-l="unavailable">ارتباط برقرار نشد</h1><p data-l="tryLater">سرویس هویت در دسترس نیست. دوباره تلاش کنید.</p><button id="retry" data-l="retry">تلاش مجدد</button></section>
+<div id="account" hidden>
+<div class="hero"><div><p data-l="profile">هویت و پروفایل</p><h1 id="name"></h1><p id="email"></p></div><button id="logout" class="secondary" data-l="logout">خروج</button></div>
+<nav><a href="./" data-l="profileNav">پروفایل</a><a href="../finance/" data-l="finance">امور مالی</a><a href="../phi/" data-l="accounting">حسابداری</a><a href="#records" data-l="history">سوابق مصرف</a></nav>
+<div class="grid">
+<section><h2 data-l="personal">اطلاعات شخصی</h2><small data-l="subject">شناسهٔ حساب</small><div id="uid" class="mono"></div><label><span data-l="displayName">نام نمایشی</span><input id="display" maxlength="60"></label><label><span data-l="preferredLanguage">زبان ترجیحی</span><select id="lang"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option></select></label><button id="save" data-l="save">ذخیره</button></section>
+<section><h2 data-l="sessions">نشست‌های فعال امگا</h2><div id="devices"></div></section>
+<section><h2 data-l="wallet">کیف پول</h2><p data-l="walletNote">آدرس عمومی مرورگر؛ مالکیت تأیید نشده و مجوز برداشت ندارد.</p><input id="wallet" readonly dir="ltr" aria-label="Wallet address"><div class="actions"><button id="connect" data-l="connect">اتصال کیف پول</button><button id="disconnect" class="secondary" data-l="remove">حذف آدرس</button></div></section>
+<section><h2 data-l="access">دسترسی به خدمات</h2><p id="mcp"></p><a href="../mcp-enroll/" data-l="invite">فعال‌سازی با کد دعوت</a><p id="ai"></p><p data-l="publicRead">داده‌های عمومی شبکه بدون ورود نیز در دسترس‌اند.</p></section>
+<section id="records"><h2 data-l="usage">مصرف ثبت‌شده MCP</h2><p id="usage"></p><div id="events"></div></section>
+<section><h2 data-l="financial">حساب مالی Ω.Φ</h2><p data-l="billingOff">اعتبار و تسویهٔ پولی هنوز فعال نشده‌اند.</p><a href="../finance/" data-l="financeLink">مشاهدهٔ حساب مالی</a></section>
+</div></div><footer>Ω · OmegaShell</footer></main><script src="./iota.js" defer></script></body></html>

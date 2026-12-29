@@ -398,3 +398,6 @@ details section :is(a,button,select),.soon{padding:6px;border-radius:7px}
   }
   translate()
 })()
+
+// Ω.Ι shared session discovery; public service access remains unchanged.
+(()=>{if(location.origin!=='https://rpcnode.ir'||document.querySelector('script[data-omega-iota-session]'))return;const s=document.createElement('script');s.src='/shared/iota-session.js?v=1';s.dataset.omegaIotaSession='1';s.defer=true;document.head.append(s)})();
