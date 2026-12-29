@@ -114,7 +114,13 @@ OmegaLocale.register('page',{
     "k111": "Sample address · TRX / USDT",
     "k112": "Block #89154968",
     "k113": "Multi-transfer transaction",
-    "k114": "Sample RPC method"
+    "k114": "Sample RPC method",
+    "k115": "Bitcoin",
+    "k116": "Source",
+    "k117": "Transaction fee",
+    "k118": "Outputs (includes change)",
+    "k119": "Inputs",
+    "k120": "Outputs"
   },
   "fa": {
     "k0": "امگا پی · مرورگر بلاکچین",
@@ -231,7 +237,13 @@ OmegaLocale.register('page',{
     "k111": "آدرس نمونه · TRX / USDT",
     "k112": "بلاک 89154968#",
     "k113": "تراکنش چندانتقالی",
-    "k114": "نمونهٔ متد RPC"
+    "k114": "نمونهٔ متد RPC",
+    "k115": "بیت‌کوین",
+    "k116": "منبع",
+    "k117": "کارمزد تراکنش",
+    "k118": "مجموع خروجی‌ها (شامل تغییر)",
+    "k119": "ورودی‌ها",
+    "k120": "خروجی‌ها"
   },
   "ar": {
     "k0": "أوميغا باي · مستكشف البلوكشين",
@@ -348,9 +360,15 @@ OmegaLocale.register('page',{
     "k111": "عنوان نموذجي · TRX / USDT",
     "k112": "الكتلة #89154968",
     "k113": "معاملة متعددة التحويلات",
-    "k114": "مثال لطريقة RPC"
+    "k114": "مثال لطريقة RPC",
+    "k115": "بيتكوين",
+    "k116": "المصدر",
+    "k117": "رسوم المعاملة",
+    "k118": "مجموع المخرجات (يشمل الفكة)",
+    "k119": "المدخلات",
+    "k120": "المخرجات"
   }
 });
-const omegaKeys={"OmegaPi · Blockchain Explorer":"k0","Explorer":"k1","RPC Console":"k2","Networks":"k3","OmegaShell ↗":"k4","Omega infrastructure / Blockchain RPC":"k5","Explore the chain.":"k6","Search an address, transaction or block through the Omega eRPC gateway. Read-only. No wallet connection required.":"k7","Blockchain network":"k8","Omega API gateway":"k9","Not tested":"k10","Search blockchain data":"k11","Search type":"k12","Auto detect":"k13","Address":"k14","Transaction hash":"k15","Block height":"k16","Block hash":"k17","Wallet address, transaction hash or block height":"k18","Search":"k19","Test connection":"k20","Latest block":"k21","Try TRON example":"k22","TRON T-addresses are converted locally to hexadecimal. Hash searches default to transactions; select Block hash for block hashes.":"k23","Querying the Omega gateway…":"k24","Result":"k25","Raw JSON-RPC response":"k26","Run a read-only JSON-RPC method against the selected network. Results appear in the Explorer result panel.":"k27","Method":"k28","Parameters (JSON array)":"k29","Send RPC request":"k30","Network coverage":"k31","Routes follow the existing eRPC project /main/evm/{chainId}. Network options are configured candidates, not live availability claims. The explorer verifies the returned chain ID before queries; a failed gateway is shown explicitly. Full address history requires an indexer.":"k32","TRON balances are in sun (6 decimals); EVM native balances use 18 decimals. No external public RPC fallback or sample response data is used.":"k33","Ω OmegaShell · Powered by eRPC":"k34","Source code ↗":"k35","Language":"k36","Enter a non-negative block number.":"k37","Enter a 32-byte hash (64 hexadecimal characters).":"k38","Invalid Base58 address.":"k39","Invalid TRON address.":"k40","Invalid TRON address checksum.":"k41","Enter a TRON T-address or hexadecimal address.":"k42","Enter a 20-byte hexadecimal address.":"k43","Unknown error":"k44","Invalid JSON-RPC response":"k45","Request timed out":"k46","Network request failed (DNS, TLS, CORS or connectivity)":"k47","Wrong chain ID: {value}":"k48","Connected · {ms} ms":"k49","Not found on this network":"k50","Transactions (first {count} shown)":"k51","Checking gateway…":"k52","Latest block height":"k53","Read-only methods only.":"k54","Parameters must be a JSON array.":"k55","RPC response":"k56","Enter an address, transaction hash or block number.":"k57","Address balance":"k58","Transaction":"k59","Block":"k60","Native balance":"k61","Raw base units":"k62","Unavailable: {reason}":"k63","Network":"k64","Hash":"k65","From":"k66","To":"k67","Value (raw TRON mapping)":"k68","Value ({symbol})":"k69","Receipt status":"k70","Pending / not available":"k71","Success":"k72","Failed":"k73","Receipt":"k74","Height":"k75","Timestamp (UTC)":"k76","Transactions":"k77","Response":"k78","See JSON below":"k79","Request not completed":"k80","TRON Mainnet":"k81","Tokenomist Mainnet":"k82","Tokenomist Testnet":"k83","BNB Smart Chain":"k84","Polygon":"k85","Ethereum":"k86","Arbitrum One":"k87","Optimism":"k88","Avalanche C-Chain":"k89","Solana":"k90","TON":"k91","Aptos":"k92","Tether balance":"k93","Native network status":"k94","Latest height / slot":"k95","Tether contract":"k96","Balance scope":"k97","Only native balance, Tether balance and network status are available on this network.":"k98","No registered Tether asset on this network.":"k99","Invalid token response":"k100","Indexed data may lag.":"k101","Primary fungible store only":"k102","Finalized token accounts":"k103","Native balance only":"k104","RPC responds · head freshness unknown":"k105","RPC responds · stale head ({age} s)":"k106","RPC responds · head age {age} s":"k107","Latest head age":"k108","RAAKH Development (KHAS)":"k109"};
+const omegaKeys={"OmegaPi · Blockchain Explorer":"k0","Explorer":"k1","RPC Console":"k2","Networks":"k3","OmegaShell ↗":"k4","Omega infrastructure / Blockchain RPC":"k5","Explore the chain.":"k6","Search an address, transaction or block through the Omega eRPC gateway. Read-only. No wallet connection required.":"k7","Blockchain network":"k8","Omega API gateway":"k9","Not tested":"k10","Search blockchain data":"k11","Search type":"k12","Auto detect":"k13","Address":"k14","Transaction hash":"k15","Block height":"k16","Block hash":"k17","Wallet address, transaction hash or block height":"k18","Search":"k19","Test connection":"k20","Latest block":"k21","Try TRON example":"k22","TRON T-addresses are converted locally to hexadecimal. Hash searches default to transactions; select Block hash for block hashes.":"k23","Querying the Omega gateway…":"k24","Result":"k25","Raw JSON-RPC response":"k26","Run a read-only JSON-RPC method against the selected network. Results appear in the Explorer result panel.":"k27","Method":"k28","Parameters (JSON array)":"k29","Send RPC request":"k30","Network coverage":"k31","Routes follow the existing eRPC project /main/evm/{chainId}. Network options are configured candidates, not live availability claims. The explorer verifies the returned chain ID before queries; a failed gateway is shown explicitly. Full address history requires an indexer.":"k32","TRON balances are in sun (6 decimals); EVM native balances use 18 decimals. No external public RPC fallback or sample response data is used.":"k33","Ω OmegaShell · Powered by eRPC":"k34","Source code ↗":"k35","Language":"k36","Enter a non-negative block number.":"k37","Enter a 32-byte hash (64 hexadecimal characters).":"k38","Invalid Base58 address.":"k39","Invalid TRON address.":"k40","Invalid TRON address checksum.":"k41","Enter a TRON T-address or hexadecimal address.":"k42","Enter a 20-byte hexadecimal address.":"k43","Unknown error":"k44","Invalid JSON-RPC response":"k45","Request timed out":"k46","Network request failed (DNS, TLS, CORS or connectivity)":"k47","Wrong chain ID: {value}":"k48","Connected · {ms} ms":"k49","Not found on this network":"k50","Transactions (first {count} shown)":"k51","Checking gateway…":"k52","Latest block height":"k53","Read-only methods only.":"k54","Parameters must be a JSON array.":"k55","RPC response":"k56","Enter an address, transaction hash or block number.":"k57","Address balance":"k58","Transaction":"k59","Block":"k60","Native balance":"k61","Raw base units":"k62","Unavailable: {reason}":"k63","Network":"k64","Hash":"k65","From":"k66","To":"k67","Value (raw TRON mapping)":"k68","Value ({symbol})":"k69","Receipt status":"k70","Pending / not available":"k71","Success":"k72","Failed":"k73","Receipt":"k74","Height":"k75","Timestamp (UTC)":"k76","Transactions":"k77","Response":"k78","See JSON below":"k79","Request not completed":"k80","TRON Mainnet":"k81","Tokenomist Mainnet":"k82","Tokenomist Testnet":"k83","BNB Smart Chain":"k84","Polygon":"k85","Ethereum":"k86","Arbitrum One":"k87","Optimism":"k88","Avalanche C-Chain":"k89","Solana":"k90","TON":"k91","Aptos":"k92","Tether balance":"k93","Native network status":"k94","Latest height / slot":"k95","Tether contract":"k96","Balance scope":"k97","Only native balance, Tether balance and network status are available on this network.":"k98","No registered Tether asset on this network.":"k99","Invalid token response":"k100","Indexed data may lag.":"k101","Primary fungible store only":"k102","Finalized token accounts":"k103","Native balance only":"k104","RPC responds · head freshness unknown":"k105","RPC responds · stale head ({age} s)":"k106","RPC responds · head age {age} s":"k107","Latest head age":"k108","RAAKH Development (KHAS)":"k109","Bitcoin":"k115","Source":"k116","Transaction fee":"k117","Outputs (includes change)":"k118","Inputs":"k119","Outputs":"k120"};
 function L(text,vars){return omegaKeys[text]?OmegaLocale.t('page',omegaKeys[text],vars):text;}
 OmegaLocale.apply();
