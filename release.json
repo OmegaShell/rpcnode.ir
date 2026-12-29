@@ -8,12 +8,12 @@
     {
       "id": "iota",
       "name": "OmegaIota",
-      "stage": "Application",
-      "level": 3,
-      "page": "Runnable identity profile prototype",
+      "stage": "Service",
+      "level": 4,
+      "page": "Verified R&D identity service; public profile parity pending",
       "url": "iota/",
       "maturity_verified_at": "2026-12-29",
-      "maturity_basis": "Profile UI and prior authenticated demo; Google enrollment redirect verified but new account and service acceptance pending."
+      "maturity_basis": "Phase03 authenticated lab API tests recorded; live lab profile HTTP200 and unauthorized API HTTP401. Public /api/me 404 and fresh Google enrollment not accepted."
     },
     {
       "id": "theta",
