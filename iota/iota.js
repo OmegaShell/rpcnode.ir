@@ -22,8 +22,7 @@ function render(d){
  $('devices').replaceChildren();for(const s of d.sessions){const el=row($('devices'),tr(s.current?'این دستگاه':'نشست دیگر',s.current?'This device':'Other session')+' · '+(s.device||'')+' · '+new Date(s.until*1000).toLocaleString(lang==='fa'?'fa-IR':'en-US'));if(!s.current){let b=document.createElement('button');b.textContent=tr('بستن','Revoke');b.onclick=()=>update({revoke:s.ref});el.append(b)}}
  $('mcp').textContent=tr('دسترسی MCP: ','MCP access: ')+(d.permissions.mcp?tr('فعال','Active'):tr('نیاز به دعوت','Invitation required'));
  $('ai').textContent=tr('دسترسی ایجنت: ','Agent access: ')+(d.permissions.ai?tr('مجاز','Authorized'):tr('فعال نشده','Not activated'));
- $('usage').textContent=d.metering.available?tr('تعداد فراخوانی ثبت شده: ','Recorded calls: ')+d.metering.requests:tr('دفتر مصرف در دسترس نیست','Metering unavailable');
- $('events').replaceChildren();for(const e of d.metering.events){let tm=Number(e.time);row($('events'),(Number.isFinite(tm)?new Date(tm*1000).toLocaleString(lang==='fa'?'fa-IR':'en-US'):'')+' · '+e.tool+' · '+e.result);}
+ window.renderOmegaUsage($('events'),$('usage'),d.metering,lang);
 }
 async function update(data){try{await fetchAccount(data);note(tr('تغییر ذخیره شد.','Saved.'))}catch{note(tr('ذخیره انجام نشد.','Save failed.'))}}
 $('save').onclick=()=>update({name:$('display').value,lang:$('lang').value,wallet:$('wallet').value});
