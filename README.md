@@ -21,6 +21,8 @@ GitHub Pages is the review surface. The commercial deployment managed by Hamed i
 
 ## Current Status
 
+Ω.Π, Ω.Ψ and Ω.Ξ reached **MCP · 6/6** (purple) on 2026-12-29: authenticated Chain Master 1.4.0 exposes 34 verified-discoverable tools, including native RPC, Psi graph/attribution/screening and Xi transaction views. This denotes verified delivery mode, not fully synchronized networks, full historical coverage, or commercial readiness. [Current interface status](release.json).
+
 Experimental R&D publication; commercial deployment is a separate product-owner decision.
 
 [rpcnode.ir](https://rpcnode.ir) · [OmegaShell ecosystem](https://github.com/OmegaShell)

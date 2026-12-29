@@ -29,25 +29,32 @@
     {
       "id": "pi",
       "name": "OmegaPi",
-      "stage": "Plugin",
-      "level": 5,
-      "page": "existing implementation"
+      "stage": "MCP",
+      "level": 6,
+      "page": "existing implementation",
+      "url": "pi/",
+      "maturity_verified_at": "2026-12-29",
+      "maturity_basis": "Callable through authenticated Omega Chain Master 1.4.0; not commercial acceptance or complete chain coverage"
     },
     {
       "id": "psi",
       "name": "OmegaPsi",
-      "stage": "Plugin",
-      "level": 5,
+      "stage": "MCP",
+      "level": 6,
       "page": "Analytics",
-      "url": "psi/"
+      "url": "psi/",
+      "maturity_verified_at": "2026-12-29",
+      "maturity_basis": "Callable through authenticated Omega Chain Master 1.4.0; not commercial acceptance or complete chain coverage"
     },
     {
       "id": "xi",
       "name": "OmegaXi",
-      "stage": "Application",
-      "level": 3,
+      "stage": "MCP",
+      "level": 6,
       "page": "Explorer",
-      "url": "https://api.rpcnode.ir/"
+      "url": "xi/",
+      "maturity_verified_at": "2026-12-29",
+      "maturity_basis": "Callable through authenticated Omega Chain Master 1.4.0; not commercial acceptance or complete chain coverage"
     },
     {
       "id": "tau",
