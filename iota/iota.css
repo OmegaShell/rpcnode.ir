@@ -22,3 +22,5 @@ nav{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0}.grid{display:grid;grid-t
 label{display:grid;gap:5px;margin:12px 0}input,select{font:inherit;width:100%;border-radius:10px;border:1px solid var(--border);background:#faf9fd;padding:9px;color:var(--ink)}small{color:var(--muted)}.mono{font:12px Comfortaa,sans-serif;direction:ltr;text-align:start;overflow-wrap:anywhere}
 .line{border-top:1px solid var(--border);padding:8px 0;font-size:13px;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 @media(max-width:650px){main{padding:0 16px 20px}header{padding:18px 0}.login-card{padding:32px 23px;min-height:300px}.grid{grid-template-columns:1fr}.brand{font-size:14px}.hero{padding:16px}h1{font-size:23px}}
+
+.language-switch{display:flex;align-items:center;gap:6px;direction:ltr;font-family:Comfortaa,sans-serif;font-size:13px;padding:8px 10px}.language-switch svg{flex:none}
